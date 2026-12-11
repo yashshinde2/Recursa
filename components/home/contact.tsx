@@ -309,15 +309,6 @@ export function Contact() {
               )}
             </div>
           )}
-          <p className="mt-6 text-sm text-muted-foreground">
-            Prefer email?{' '}
-            <a
-              href="mailto:contact@recursa.in"
-              className="text-bone/85 transition-colors hover:text-bone hover:underline hover:underline-offset-4 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-signal"
-            >
-              contact@recursa.in
-            </a>
-          </p>
         </div>
       </div>
     </section>
