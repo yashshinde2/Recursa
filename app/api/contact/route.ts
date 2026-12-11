@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 
+const CONTACT_TO_EMAIL = process.env.CONTACT_TO_EMAIL ?? 'contact@recursa.in'
 const NEEDS = new Set(['SaaS', 'Web', 'Mobile', 'IoT', 'AI & Automation', 'Not sure'])
 const BUDGETS = new Set(['Under $5k', '$5k–$15k', '$15k–$50k', '$50k+'])
 const TIMELINES = new Set([
@@ -46,6 +47,6 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Message is required and must be 3,000 characters or fewer.' }, { status: 400 })
   }
 
-  // TODO: Send the validated project brief through the configured email provider.
-  return NextResponse.json({ success: true })
+  // TODO: Send the validated project brief to CONTACT_TO_EMAIL through the configured email provider.
+  return NextResponse.json({ success: true, to: CONTACT_TO_EMAIL })
 }

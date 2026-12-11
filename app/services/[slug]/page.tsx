@@ -28,13 +28,22 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
       description: service.metadata.description,
       type: 'website',
       url: canonicalUrl(`/services/${slug}`),
-      images: [{ url: `/services/${slug}/opengraph-image`, width: 1200, height: 630, alt: service.name }],
+      images: [
+        {
+          url: canonicalUrl(`/services/${slug}/opengraph-image`),
+          width: 1200,
+          height: 630,
+          alt: service.name,
+        },
+      ],
     },
     twitter: {
       card: 'summary_large_image',
+      site: '@RecursaOfficial',
+      creator: '@RecursaOfficial',
       title: `${service.metadata.title} — Recursa Technologies`,
       description: service.metadata.description,
-      images: [`/services/${slug}/opengraph-image`],
+      images: [canonicalUrl(`/services/${slug}/opengraph-image`)],
     },
   }
 }

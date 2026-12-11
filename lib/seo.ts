@@ -1,7 +1,7 @@
-import { SITE } from '@/lib/site'
+import { SITE_URL } from '@/lib/site'
 
 export function canonicalUrl(path: string) {
-  return new URL(path, SITE.url).toString()
+  return new URL(path, SITE_URL).toString()
 }
 
 export function jsonLdScript(value: unknown) {

@@ -27,13 +27,22 @@ export async function generateMetadata({ params }: WorkPageProps): Promise<Metad
       description: project.result,
       type: 'article',
       url: canonicalUrl(`/work/${slug}`),
-      images: [{ url: `/work/${slug}/opengraph-image`, width: 1200, height: 630, alt: `${project.name} case study` }],
+      images: [
+        {
+          url: canonicalUrl(`/work/${slug}/opengraph-image`),
+          width: 1200,
+          height: 630,
+          alt: `${project.name} case study`,
+        },
+      ],
     },
     twitter: {
       card: 'summary_large_image',
+      site: '@RecursaOfficial',
+      creator: '@RecursaOfficial',
       title: `${project.name} — Recursa Technologies`,
       description: project.result,
-      images: [`/work/${slug}/opengraph-image`],
+      images: [canonicalUrl(`/work/${slug}/opengraph-image`)],
     },
   }
 }

@@ -11,13 +11,15 @@ export const metadata: Metadata = {
     title: 'Our Journey — Recursa Technologies',
     description: 'The hackathons, experiments, and lessons that shaped Recursa.',
     url: canonicalUrl('/journey'),
-    images: ['/opengraph-image?title=Our%20Journey'],
+    images: [canonicalUrl('/opengraph-image?title=Our%20Journey')],
   },
   twitter: {
     card: 'summary_large_image',
+    site: '@RecursaOfficial',
+    creator: '@RecursaOfficial',
     title: 'Our Journey — Recursa Technologies',
     description: 'The hackathons, experiments, and lessons that shaped Recursa.',
-    images: ['/opengraph-image?title=Our%20Journey'],
+    images: [canonicalUrl('/opengraph-image?title=Our%20Journey')],
   },
 }
 

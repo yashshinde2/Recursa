@@ -12,13 +12,15 @@ export const metadata: Metadata = {
     title: 'About — Recursa Technologies',
     description: 'Meet Recursa: a curious team building, learning, and rebuilding better.',
     url: canonicalUrl('/about'),
-    images: ['/opengraph-image?title=About%20Recursa'],
+    images: [canonicalUrl('/opengraph-image?title=About%20Recursa')],
   },
   twitter: {
     card: 'summary_large_image',
+    site: '@RecursaOfficial',
+    creator: '@RecursaOfficial',
     title: 'About — Recursa Technologies',
     description: 'Meet Recursa: a curious team building, learning, and rebuilding better.',
-    images: ['/opengraph-image?title=About%20Recursa'],
+    images: [canonicalUrl('/opengraph-image?title=About%20Recursa')],
   },
 }
 

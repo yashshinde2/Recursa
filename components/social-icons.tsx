@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 
+import { SOCIALS, type SocialEntry } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
 export function EmailIcon({ className }: { className?: string }) {
@@ -60,6 +61,81 @@ export function XIcon({ className }: { className?: string }) {
     >
       <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
     </svg>
+  )
+}
+
+export function InstagramIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={cn('size-5 shrink-0', className)}
+      aria-hidden="true"
+    >
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="0.75" fill="currentColor" stroke="none" />
+    </svg>
+  )
+}
+
+export function RedditIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      className={cn('size-5 shrink-0', className)}
+      aria-hidden="true"
+    >
+      <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm5.87 11.42a2.24 2.24 0 0 1 .08.58c0 2.95-3.44 5.35-7.68 5.35s-7.68-2.4-7.68-5.35a2.24 2.24 0 0 1 .08-.58 1.54 1.54 0 0 1-.61-1.23 1.56 1.56 0 0 1 2.66-1.11 9.52 9.52 0 0 1 5.14-1.61l.97-4.57a.36.36 0 0 1 .42-.28l3.18.67a1.1 1.1 0 1 1-.15.72l-2.85-.6-.86 4.07a9.46 9.46 0 0 1 5.04 1.61 1.56 1.56 0 0 1 2.66 1.11 1.54 1.54 0 0 1-.4 1.23ZM9.25 13.5a1.25 1.25 0 1 0 1.25 1.25 1.25 1.25 0 0 0-1.25-1.25Zm5.5 0A1.25 1.25 0 1 0 16 14.75a1.25 1.25 0 0 0-1.25-1.25Zm-4.96 3.74a.37.37 0 0 0 0 .52 4.35 4.35 0 0 0 4.42 0 .37.37 0 0 0-.52-.52 3.63 3.63 0 0 1-3.38 0 .37.37 0 0 0-.52 0Z" />
+    </svg>
+  )
+}
+
+const SOCIAL_ICON_MAP: Record<SocialEntry['key'], (props: { className?: string }) => ReactNode> = {
+  instagram: InstagramIcon,
+  linkedin: LinkedInIcon,
+  x: XIcon,
+  reddit: RedditIcon,
+}
+
+export function SocialLinks({
+  showHandles = false,
+  className,
+}: {
+  showHandles?: boolean
+  className?: string
+}) {
+  return (
+    <div className={cn('flex flex-wrap items-center gap-3', className)}>
+      {SOCIALS.map((social) => {
+        const Icon = SOCIAL_ICON_MAP[social.key]
+        return (
+          <a
+            key={social.key}
+            href={social.href}
+            target="_blank"
+            rel="noopener noreferrer me"
+            aria-label={`Recursa on ${social.label}`}
+            className={cn(
+              'group inline-flex min-h-11 items-center justify-center rounded-[2px] border border-border text-muted-foreground transition-colors duration-300 hover:border-signal hover:text-signal focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-signal',
+              showHandles ? 'min-w-11 gap-2.5 px-3 md:px-3.5' : 'size-11',
+            )}
+          >
+            <Icon />
+            {showHandles && (
+              <span className="hidden font-mono text-xs tracking-[0.06em] text-foreground/80 transition-colors duration-300 group-hover:text-signal md:inline">
+                {social.handle}
+              </span>
+            )}
+          </a>
+        )
+      })}
+    </div>
   )
 }
 

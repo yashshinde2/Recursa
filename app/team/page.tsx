@@ -17,12 +17,23 @@ export const metadata: Metadata = {
     description:
       'The engineers, designers, and strategists building thoughtful digital products at Recursa Technologies.',
     url: canonicalUrl('/team'),
+    images: [
+      {
+        url: canonicalUrl('/opengraph-image'),
+        width: 1200,
+        height: 630,
+        alt: 'Team | Recursa Technologies',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
+    site: '@RecursaOfficial',
+    creator: '@RecursaOfficial',
     title: 'Team | Recursa Technologies',
     description:
       'The engineers, designers, and strategists building thoughtful digital products at Recursa Technologies.',
+    images: [canonicalUrl('/opengraph-image')],
   },
 }
 
