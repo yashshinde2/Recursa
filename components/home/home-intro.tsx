@@ -3,7 +3,7 @@
 import { useCallback, useState, useSyncExternalStore } from 'react'
 
 import { Hero } from '@/components/home/hero'
-import { Loader } from '@/components/home/loader'
+import { Loader } from '@/components/loader'
 import { hasSeenIntro, markIntroSeen } from '@/lib/intro-session'
 
 type Phase = 'loading' | 'revealing' | 'done'

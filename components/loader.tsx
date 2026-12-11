@@ -4,10 +4,13 @@ import { useEffect, useRef } from 'react'
 
 import { useLenis } from '@/components/smooth-scroll'
 import { gsap, useGSAP } from '@/lib/gsap'
+import { INTRO_STORAGE_KEY } from '@/lib/intro-session'
 
 let hasPlayedThisPageLoad = false
 
 const SAFETY_TIMEOUT = 3000
+
+const HIDE_IF_SEEN = `try{if(sessionStorage.getItem(${JSON.stringify(INTRO_STORAGE_KEY)})==="1")document.currentScript.parentElement.style.display="none"}catch(e){}`
 
 const SQUARES = Array.from({ length: 5 }, (_, index) => {
   const size = 164 * 0.72 ** index
@@ -20,11 +23,12 @@ const SQUARES = Array.from({ length: 5 }, (_, index) => {
 })
 
 type LoaderProps = {
+  inlineSessionCheck?: boolean
   onReveal: () => void
   onDone: () => void
 }
 
-export function Loader({ onReveal, onDone }: LoaderProps) {
+export function Loader({ inlineSessionCheck = false, onReveal, onDone }: LoaderProps) {
   const rootRef = useRef<HTMLDivElement>(null)
   const lenis = useLenis()
   const shouldPlay = !hasPlayedThisPageLoad
@@ -190,9 +194,13 @@ export function Loader({ onReveal, onDone }: LoaderProps) {
       <div
         ref={rootRef}
         data-loader-overlay
+        suppressHydrationWarning
         style={{ contain: 'layout paint' }}
         className="fixed inset-0 z-[90] flex h-dvh w-full items-center justify-center bg-ink pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] text-bone"
       >
+        {inlineSessionCheck && (
+          <script dangerouslySetInnerHTML={{ __html: HIDE_IF_SEEN }} />
+        )}
         <p role="status" className="sr-only">
           Loading
         </p>
