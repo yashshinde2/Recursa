@@ -6,16 +6,18 @@ import { useLenis } from '@/components/smooth-scroll'
 import { gsap, useGSAP } from '@/lib/gsap'
 import { INTRO_STORAGE_KEY } from '@/lib/intro-session'
 
-const STROKE_WIDTH = 2
+const SAFETY_TIMEOUT = 5500
+const FONT_CAP_MS = 2500
 
-// The logo mark at 96px, in pixels measured from the centre of its innermost square.
-const SQUARES = [
-  { x: -16, y: -78, size: 94 },
-  { x: -16, y: -42, size: 58 },
-  { x: -16, y: -16, size: 32 },
-] as const
-
-const WINDOW_OFFSET = { x: -31, y: 31 }
+const SQUARES = Array.from({ length: 5 }, (_, index) => {
+  const size = 164 * 0.72 ** index
+  return {
+    index,
+    size,
+    offset: (200 - size) / 2,
+    turn: index * 8,
+  }
+})
 
 // Runs while the HTML is parsed, so a returning visitor never sees the
 // overlay flash before hydration removes it.
@@ -46,86 +48,212 @@ export function Loader({ inlineSessionCheck, onReveal, onDone }: LoaderProps) {
       const root = rootRef.current
       if (!root) return
 
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        onDone()
-        return
+      const select = gsap.utils.selector(root)
+      const svg = root.querySelector<SVGSVGElement>('[data-loader-svg]')
+      const logoWrap = select('[data-loader-logo]')[0] as HTMLElement | undefined
+      const rects = Array.from(root.querySelectorAll<SVGRectElement>('[data-loader-stroke]'))
+      const centerBlock = root.querySelector<SVGRectElement>('[data-loader-center]')
+      const counter = select('[data-loader-counter]')[0] as HTMLElement | undefined
+      const progressLine = select('[data-loader-line]')[0] as HTMLElement | undefined
+      const chrome = select('[data-loader-chrome]') as HTMLElement[]
+
+      let cancelled = false
+      let revealed = false
+      let exited = false
+      let lastCount = -1
+      let centerPopped = false
+
+      const unlockScroll = () => {
+        lenis?.start()
       }
 
-      const select = gsap.utils.selector(root)
-      const strokes = select('[data-loader-stroke]')
-      const logo = select('[data-loader-logo]')[0]
-      const counter = select('[data-loader-counter]')[0]
-      const chrome = select('[data-loader-chrome]')
-
-      const count = { value: 0 }
-      let lastCount = -1
-      let revealed = false
-
-      const reveal = () => {
+      const fireReveal = () => {
         if (revealed) return
         revealed = true
         root.style.pointerEvents = 'none'
-        gsap.set(root, { willChange: 'transform' })
         onReveal()
       }
 
-      const timeline = gsap.timeline({
-        defaults: { ease: 'power3.out' },
-        onComplete: () => {
-          gsap.set(root, { willChange: 'auto' })
-          onDone()
-        },
-      })
+      const finish = () => {
+        if (cancelled) return
+        window.clearTimeout(safetyTimer)
+        unlockScroll()
+        gsap.set(root, { willChange: 'auto' })
+        if (logoWrap) gsap.set(logoWrap, { willChange: 'auto' })
+        onDone()
+      }
 
-      timeline
-        .to(strokes, { strokeDashoffset: 0, duration: 0.9, stagger: 0.18 }, 0)
-        .to(
-          count,
-          {
-            value: 100,
-            duration: 1.9,
-            ease: 'power2.out',
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+      if (reducedMotion) {
+        rects.forEach((rect) => {
+          rect.style.strokeDashoffset = '0'
+          rect.style.opacity = '1'
+        })
+        if (centerBlock) gsap.set(centerBlock, { scale: 1, transformOrigin: '50% 50%' })
+        if (progressLine) progressLine.style.transform = 'scaleX(1)'
+
+        const rmState = { val: 1 }
+        const rmTl = gsap.timeline({ onComplete: finish })
+        rmTl
+          .to(rmState, {
+            val: 100,
+            duration: 0.5,
+            ease: 'power1.out',
             onUpdate: () => {
-              const rounded = Math.round(count.value)
-              if (rounded !== lastCount) {
+              const rounded = Math.max(1, Math.min(100, Math.round(rmState.val)))
+              if (rounded !== lastCount && counter) {
                 lastCount = rounded
-                counter.textContent = String(rounded).padStart(2, '0')
+                counter.textContent = String(rounded)
               }
             },
-          },
-          0,
-        )
-        .addLabel('reveal', 1.95)
-        .to(chrome, { autoAlpha: 0, duration: 0.25 }, 'reveal')
-        .to(
-          logo,
-          {
-            scale: 1.12,
+          })
+          .to(root, {
             opacity: 0,
-            duration: 0.65,
-            ease: 'power3.out',
-            transformOrigin: '50% 50%',
-          },
-          'reveal',
-        )
-        .to(
-          root,
-          {
-            yPercent: -100,
-            duration: 0.9,
-            ease: 'power3.inOut',
-            onStart: reveal,
-          },
-          'reveal+=0.05',
-        )
+            duration: 0.25,
+            ease: 'power2.out',
+            onStart: fireReveal,
+          })
 
-      const revealTime = timeline.labels.reveal
+        const safetyTimer = window.setTimeout(() => {
+          fireReveal()
+          rmTl.progress(1)
+        }, SAFETY_TIMEOUT)
+
+        return () => {
+          cancelled = true
+          window.clearTimeout(safetyTimer)
+          rmTl.kill()
+          unlockScroll()
+        }
+      }
+
+      const easeStroke = gsap.parseEase('power2.out')
+      const easeSvg = gsap.parseEase('power1.out')
+      const state = { p: 0 }
+
+      if (centerBlock) {
+        gsap.set(centerBlock, { scale: 0, transformOrigin: '50% 50%' })
+      }
+      gsap.set(root, { willChange: 'transform' })
+      if (logoWrap) gsap.set(logoWrap, { willChange: 'transform' })
+
+      const render = () => {
+        const p = state.p
+
+        const rounded = Math.max(1, Math.min(100, Math.round(p * 100)))
+        if (rounded !== lastCount && counter) {
+          lastCount = rounded
+          counter.textContent = String(rounded)
+        }
+
+        for (let i = 0; i < rects.length; i++) {
+          const rect = rects[i]
+          const start = i * 0.16
+          const local = gsap.utils.clamp(0, 1, (p - start) / 0.32)
+          rect.style.strokeDashoffset = String(1 - easeStroke(local))
+          rect.style.opacity = String(gsap.utils.clamp(0, 1, local / 0.3))
+        }
+
+        if (svg) {
+          const ep = easeSvg(p)
+          svg.style.transform = `rotate(${-18 * ep}deg) scale(${0.9 + 0.1 * ep})`
+        }
+
+        if (progressLine) {
+          progressLine.style.transform = `scaleX(${p})`
+        }
+
+        if (p >= 0.96 && !centerPopped && centerBlock) {
+          centerPopped = true
+          gsap.to(centerBlock, {
+            scale: 1,
+            duration: 0.38,
+            ease: 'back.out(2)',
+          })
+        }
+      }
+
+      render()
+
+      let activeTween: gsap.core.Tween | null = null
+      let exitTl: gsap.core.Timeline | null = null
+      let holdCall: gsap.core.Tween | null = null
+
+      const runExit = () => {
+        if (exited || cancelled) return
+        exited = true
+
+        exitTl = gsap.timeline({ onComplete: finish })
+        exitTl
+          .to(chrome, { opacity: 0, duration: 0.2, ease: 'power2.out' }, 0)
+          .to(
+            logoWrap ?? [],
+            {
+              scale: 1.1,
+              opacity: 0,
+              duration: 0.4,
+              ease: 'power2.out',
+            },
+            0,
+          )
+          .to(
+            root,
+            {
+              yPercent: -100,
+              duration: 0.75,
+              ease: 'power3.inOut',
+              onStart: fireReveal,
+            },
+            0,
+          )
+      }
+
+      const fontsReady =
+        typeof document !== 'undefined' && document.fonts?.ready
+          ? Promise.race([
+              document.fonts.ready,
+              new Promise<void>((resolve) => window.setTimeout(resolve, FONT_CAP_MS)),
+            ])
+          : Promise.resolve()
+
+      const phaseA = new Promise<void>((resolve) => {
+        activeTween = gsap.to(state, {
+          p: 0.9,
+          duration: 1.4,
+          ease: 'power1.inOut',
+          onUpdate: render,
+          onComplete: resolve,
+        })
+      })
+
+      void Promise.all([phaseA, fontsReady]).then(() => {
+        if (cancelled || exited) return
+        activeTween = gsap.to(state, {
+          p: 1,
+          duration: 0.35,
+          ease: 'power2.out',
+          onUpdate: render,
+          onComplete: () => {
+            if (cancelled || exited) return
+            holdCall = gsap.delayedCall(0.15, runExit)
+          },
+        })
+      })
 
       const skip = () => {
-        if (timeline.time() >= revealTime) return
-        timeline.seek(revealTime, false).timeScale(1.4)
+        if (exited || cancelled) return
+        activeTween?.kill()
+        holdCall?.kill()
+        state.p = 1
+        render()
+        runExit()
       }
       skipRef.current = skip
+
+      const safetyTimer = window.setTimeout(() => {
+        skip()
+      }, SAFETY_TIMEOUT)
 
       const handleKeyDown = (event: KeyboardEvent) => {
         if (event.key === 'Escape') skip()
@@ -133,12 +261,19 @@ export function Loader({ inlineSessionCheck, onReveal, onDone }: LoaderProps) {
       window.addEventListener('keydown', handleKeyDown)
 
       return () => {
+        cancelled = true
+        window.clearTimeout(safetyTimer)
         window.removeEventListener('keydown', handleKeyDown)
+        activeTween?.kill()
+        holdCall?.kill()
+        exitTl?.kill()
         gsap.set(root, { willChange: 'auto' })
+        if (logoWrap) gsap.set(logoWrap, { willChange: 'auto' })
+        unlockScroll()
         skipRef.current = () => {}
       }
     },
-    { dependencies: [onReveal, onDone] },
+    { dependencies: [onReveal, onDone, lenis] },
   )
 
   return (
@@ -147,7 +282,8 @@ export function Loader({ inlineSessionCheck, onReveal, onDone }: LoaderProps) {
       // The inline script may have hidden this element before hydration.
       suppressHydrationWarning
       onClick={() => skipRef.current()}
-      className="fixed inset-0 z-[90] flex cursor-pointer items-center justify-center bg-ink text-bone motion-reduce:hidden"
+      style={{ contain: 'layout paint' }}
+      className="fixed inset-0 z-[90] flex h-dvh w-full cursor-pointer items-center justify-center bg-ink text-bone motion-reduce:hidden"
     >
       {inlineSessionCheck && (
         <script dangerouslySetInnerHTML={{ __html: HIDE_IF_SEEN }} />
@@ -163,31 +299,35 @@ export function Loader({ inlineSessionCheck, onReveal, onDone }: LoaderProps) {
         className="pointer-events-none flex items-center justify-center"
       >
         <svg
-          width="192"
-          height="192"
-          viewBox="-96 -96 192 192"
-          className="overflow-visible"
+          data-loader-svg
+          viewBox="0 0 200 200"
+          className="aspect-square h-auto w-[min(62vw,52dvh,420px)] overflow-visible"
         >
-          <g
-            transform={`translate(${WINDOW_OFFSET.x} ${WINDOW_OFFSET.y})`}
-            fill="none"
-            strokeWidth={STROKE_WIDTH}
-            className="stroke-bone"
-          >
-            {SQUARES.map((square) => (
+          <g fill="none" strokeWidth={1.6} className="stroke-bone">
+            {SQUARES.map((sq) => (
               <rect
-                key={square.size}
+                key={sq.index}
                 data-loader-stroke
-                x={square.x}
-                y={square.y}
-                width={square.size}
-                height={square.size}
+                x={sq.offset}
+                y={sq.offset}
+                width={sq.size}
+                height={sq.size}
                 pathLength={1}
                 strokeDasharray={1}
                 strokeDashoffset={1}
+                transform={`rotate(${sq.turn} 100 100)`}
+                style={{ opacity: 0 }}
               />
             ))}
           </g>
+          <rect
+            data-loader-center
+            x="92"
+            y="92"
+            width="16"
+            height="16"
+            className="fill-signal"
+          />
         </svg>
       </div>
 
@@ -195,18 +335,25 @@ export function Loader({ inlineSessionCheck, onReveal, onDone }: LoaderProps) {
         data-loader-counter
         data-loader-chrome
         aria-hidden="true"
-        className="absolute translate-y-24 font-mono text-sm tracking-[0.2em] tabular-nums"
+        className="fixed bottom-[max(1.5rem,env(safe-area-inset-bottom))] left-[max(1.25rem,env(safe-area-inset-left))] min-w-[3ch] text-right font-mono text-sm tracking-[0.2em] tabular-nums md:bottom-[max(2rem,env(safe-area-inset-bottom))] md:left-[max(2rem,env(safe-area-inset-left))]"
       >
-        00
+        1
       </span>
 
       <button
         type="button"
         data-loader-chrome
-        className="absolute right-5 bottom-6 px-1.5 py-2 font-mono text-xs tracking-[0.16em] text-steel uppercase transition-colors duration-300 hover:text-bone md:right-8"
+        className="fixed right-[max(1.25rem,env(safe-area-inset-right))] bottom-[max(1.25rem,env(safe-area-inset-bottom))] inline-flex min-h-11 min-w-11 items-center justify-center px-2 font-mono text-xs tracking-[0.16em] text-steel uppercase transition-colors duration-300 hover:text-bone focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal md:right-[max(2rem,env(safe-area-inset-right))] md:bottom-[max(1.5rem,env(safe-area-inset-bottom))]"
       >
         Skip
       </button>
+
+      <div
+        data-loader-line
+        aria-hidden="true"
+        style={{ transform: 'scaleX(0)', transformOrigin: 'left' }}
+        className="pointer-events-none fixed inset-x-0 bottom-0 h-px bg-bone"
+      />
     </div>
   )
 }
