@@ -1,10 +1,8 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 
-import { SocialLinks } from '@/components/social-icons'
 import { gsap, useGSAP } from '@/lib/gsap'
-import { EMAILS } from '@/lib/site'
 
 const STEPS = [
   {
@@ -48,56 +46,11 @@ const INITIAL_DETAILS: ContactDetails = {
 export function Contact() {
   const formRef = useRef<HTMLDivElement>(null)
   const screenRef = useRef<HTMLDivElement>(null)
-  const directRef = useRef<HTMLDivElement>(null)
-  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const [step, setStep] = useState(0)
   const [details, setDetails] = useState<ContactDetails>(INITIAL_DETAILS)
   const [error, setError] = useState('')
   const [submitting, setSubmitting] = useState(false)
   const [sent, setSent] = useState(false)
-  const [copiedKey, setCopiedKey] = useState<string | null>(null)
-
-  useEffect(() => {
-    return () => {
-      if (copyTimerRef.current) clearTimeout(copyTimerRef.current)
-    }
-  }, [])
-
-  useGSAP(
-    () => {
-      const el = directRef.current
-      if (!el) return
-      const media = gsap.matchMedia()
-      media.add('(prefers-reduced-motion: no-preference)', () => {
-        gsap.from(el, {
-          autoAlpha: 0,
-          y: 20,
-          duration: 0.7,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: el,
-            start: 'top 88%',
-            once: true,
-          },
-        })
-      })
-      return () => media.revert()
-    },
-    { scope: directRef },
-  )
-
-  const handleCopy = async (key: string, address: string) => {
-    try {
-      await navigator.clipboard.writeText(address)
-      setCopiedKey(key)
-      if (copyTimerRef.current) clearTimeout(copyTimerRef.current)
-      copyTimerRef.current = setTimeout(() => {
-        setCopiedKey((current) => (current === key ? null : current))
-      }, 1500)
-    } catch {
-      // Clipboard API unavailable
-    }
-  }
 
   useGSAP(
     () => {
@@ -356,57 +309,15 @@ export function Contact() {
               )}
             </div>
           )}
-        </div>
-      </div>
-
-      <div
-        ref={directRef}
-        className="relative mx-auto w-full max-w-[1440px] border-t border-border px-5 pt-14 pb-20 md:px-8 md:pt-16 md:pb-24"
-      >
-        <p className="font-mono text-xs tracking-[0.16em] text-muted-foreground uppercase">
-          Prefer to write directly?
-        </p>
-
-        <div className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2">
-          {EMAILS.map((item) => {
-            const isCopied = copiedKey === item.key
-            return (
-              <div
-                key={item.key}
-                className="flex flex-col justify-between gap-3 border-b border-border pb-6"
-              >
-                <div className="flex items-center justify-between gap-4">
-                  <span className="font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
-                    {item.label}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => handleCopy(item.key, item.address)}
-                    aria-label={`Copy ${item.address}`}
-                    className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-[2px] border border-border px-3 font-mono text-[11px] tracking-[0.1em] text-muted-foreground uppercase transition-colors hover:border-signal hover:text-signal focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-signal"
-                  >
-                    <span aria-live="polite">{isCopied ? 'Copied' : 'Copy'}</span>
-                  </button>
-                </div>
-
-                <a
-                  href={`mailto:${item.address}`}
-                  className="font-serif text-2xl leading-tight tracking-tight text-bone transition-colors hover:text-signal md:text-3xl"
-                >
-                  {item.address}
-                </a>
-
-                <p className="text-sm text-muted-foreground">{item.note}</p>
-              </div>
-            )
-          })}
-        </div>
-
-        <div className="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6">
-          <span className="font-mono text-xs tracking-[0.14em] text-muted-foreground uppercase">
-            Follow us
-          </span>
-          <SocialLinks />
+          <p className="mt-6 text-sm text-muted-foreground">
+            Prefer email?{' '}
+            <a
+              href="mailto:contact@recursa.in"
+              className="text-bone/85 transition-colors hover:text-bone hover:underline hover:underline-offset-4 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-signal"
+            >
+              contact@recursa.in
+            </a>
+          </p>
         </div>
       </div>
     </section>
