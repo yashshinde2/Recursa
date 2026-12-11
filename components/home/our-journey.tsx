@@ -1,11 +1,15 @@
 'use client'
 
+import dynamic from 'next/dynamic'
 import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { JourneyCollage } from '@/components/journey-collage'
-import { JourneyLightbox } from '@/components/journey-lightbox'
 import { useLenis } from '@/components/smooth-scroll'
+
+const JourneyLightbox = dynamic(() =>
+  import('@/components/journey-lightbox').then((m) => m.JourneyLightbox),
+)
 import { HACKATHONS, type Hackathon } from '@/data/hackathons'
 import { PRIMARY_CTA } from '@/lib/site'
 import { cn } from '@/lib/utils'

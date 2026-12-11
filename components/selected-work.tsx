@@ -136,22 +136,19 @@ export function SelectedWork() {
     const prevIndex = prevIndexRef.current
     const isInitialMount = prevIndex === activeIndex && prevIndexRef.current === 0
 
-    // Handle videos: pause previous
-    if (prevIndex !== activeIndex) {
-      const prevVideo = videoRefs.current[prevIndex]
-      if (prevVideo) {
-        prevVideo.pause()
-      }
-    }
-
-    // Play current active video
-    const currentVideo = videoRefs.current[activeIndex]
-    if (currentVideo && !videoErrors[activeIndex]) {
-      if (shouldPlayVideos) {
-        currentVideo.play().catch(() => {})
+    // Handle videos: pause previous and load only active video
+    videoRefs.current.forEach((video, idx) => {
+      if (!video || videoErrors[idx]) return
+      if (idx === activeIndex && !isSaveData) {
+        video.preload = 'metadata'
       } else {
-        currentVideo.pause()
+        video.pause()
+        video.preload = 'none'
       }
+    })
+    const currentVideo = videoRefs.current[activeIndex]
+    if (currentVideo && !videoErrors[activeIndex] && shouldPlayVideos) {
+      currentVideo.play().catch(() => {})
     }
 
     const prevSlide = slideRefs.current[prevIndex]
@@ -322,20 +319,6 @@ export function SelectedWork() {
       0,
     )
 
-    // Preload the NEXT project's video during the last 2 seconds
-    tl.call(
-      () => {
-        if (isSaveData) return
-        const nextIndex = (activeIndex + 1) % PROJECTS.length
-        const nextVideo = videoRefs.current[nextIndex]
-        if (nextVideo && !videoErrors[nextIndex]) {
-          nextVideo.preload = 'auto'
-        }
-      },
-      [],
-      Math.max(0, autoplayDuration - 2),
-    )
-
     progressTweenRef.current = tl
 
     if (!shouldPlayTimer) {
@@ -477,6 +460,7 @@ export function SelectedWork() {
                         fill
                         sizes="(min-width: 768px) 66vw, 100vw"
                         priority={isInitial}
+                        loading={isInitial ? undefined : 'lazy'}
                         className="object-cover"
                       />
 
@@ -491,7 +475,7 @@ export function SelectedWork() {
                           muted
                           loop
                           playsInline
-                          preload={isInitial ? 'auto' : 'none'}
+                          preload={index === activeIndex && !isSaveData ? 'metadata' : 'none'}
                           onError={() => handleVideoError(index)}
                           className="absolute inset-0 h-full w-full object-cover"
                         />

@@ -26,7 +26,14 @@ export function NotFoundVisual() {
           )
           .to(squares, { scale: 1.35, rotation: 8, autoAlpha: 0, duration: 0.8, stagger: 0.07, ease: 'power3.in' })
           .set(squares, { clearProps: 'all' })
-        return () => timeline.kill()
+
+        const syncVisibility = () => timeline.paused(document.hidden)
+        document.addEventListener('visibilitychange', syncVisibility)
+
+        return () => {
+          document.removeEventListener('visibilitychange', syncVisibility)
+          timeline.kill()
+        }
       })
       return () => media.revert()
     },

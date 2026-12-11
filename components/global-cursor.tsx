@@ -29,8 +29,7 @@ export function GlobalCursor() {
           return
         }
 
-        cursor.style.left = `${event.clientX}px`
-        cursor.style.top = `${event.clientY}px`
+        cursor.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0) translate(-50%, -50%)`
         gsap.to(cursor, { autoAlpha: 1, duration: 0.15, overwrite: true })
 
         const interactive =
@@ -78,7 +77,7 @@ export function GlobalCursor() {
       data-cursor-active="false"
       data-cursor-label=""
       data-global-cursor
-      className="pointer-events-none fixed top-0 left-0 z-[100] hidden size-3 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-signal font-mono text-[10px] tracking-[0.08em] text-ink opacity-0 transition-[width,height,background-color,border-color] duration-200"
+      className="pointer-events-none fixed top-0 left-0 z-[100] hidden size-3 items-center justify-center rounded-full bg-signal font-mono text-[10px] tracking-[0.08em] text-ink opacity-0 transition-[width,height,background-color,border-color] duration-200"
     >
       <span data-cursor-dot className="size-1 rounded-full bg-signal" />
       <span data-cursor-text className="hidden">View</span>

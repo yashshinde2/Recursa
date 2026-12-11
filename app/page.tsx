@@ -1,16 +1,26 @@
 import type { Metadata } from 'next'
+import dynamic from 'next/dynamic'
 
 import { HomeIntro } from '@/components/home/home-intro'
-import { Contact } from '@/components/home/contact'
 import { JourneySkip } from '@/components/journey-skip'
-import { OurJourney } from '@/components/home/our-journey'
 import { Partners } from '@/components/home/partners'
-import { SelectedWork } from '@/components/selected-work'
 import { Services } from '@/components/home/services'
-import { TeamTeaser } from '@/components/team-teaser'
 import { WhoWeAre } from '@/components/home/who-we-are'
 import { canonicalUrl, jsonLdScript } from '@/lib/seo'
 import { SITE, SITE_URL } from '@/lib/site'
+
+const SelectedWork = dynamic(() =>
+  import('@/components/selected-work').then((m) => m.SelectedWork),
+)
+const OurJourney = dynamic(() =>
+  import('@/components/home/our-journey').then((m) => m.OurJourney),
+)
+const TeamTeaser = dynamic(() =>
+  import('@/components/team-teaser').then((m) => m.TeamTeaser),
+)
+const Contact = dynamic(() =>
+  import('@/components/home/contact').then((m) => m.Contact),
+)
 
 export const metadata: Metadata = {
   title: `${SITE.name} — ${SITE.tagline}`,

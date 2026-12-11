@@ -36,6 +36,36 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
   const [lenis, setLenis] = useState<Lenis | null>(null)
 
   useEffect(() => {
+    let cancelled = false
+
+    // Refresh ScrollTrigger once after fonts and images have loaded
+    const refreshOnce = async () => {
+      try {
+        if (document.fonts?.ready) {
+          await document.fonts.ready
+        }
+      } catch {
+        // Ignore font readiness errors
+      }
+      if (document.readyState !== 'complete') {
+        await new Promise<void>((resolve) => {
+          window.addEventListener('load', () => resolve(), { once: true })
+        })
+      }
+      if (!cancelled) {
+        ScrollTrigger.refresh()
+      }
+    }
+    void refreshOnce()
+
+    // Disable Lenis on touch devices so phones use native scrolling
+    const isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches
+    if (isTouch) {
+      return () => {
+        cancelled = true
+      }
+    }
+
     // Lenis honours prefers-reduced-motion itself (respectReducedMotion):
     // smoothing is dropped and programmatic scrolls become instant.
     const instance = new Lenis({ anchors: true, autoRaf: false })
@@ -47,6 +77,7 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
     setLenis(instance)
 
     return () => {
+      cancelled = true
       gsap.ticker.remove(tick)
       instance.destroy()
       setLenis(null)

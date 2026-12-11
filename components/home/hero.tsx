@@ -5,7 +5,7 @@ import { useRef } from 'react'
 import { HeroSquares } from '@/components/home/hero-squares'
 import { MagneticButton } from '@/components/magnetic-button'
 import { useLenis } from '@/components/smooth-scroll'
-import { gsap, useGSAP } from '@/lib/gsap'
+import { gsap, ScrollTrigger, useGSAP } from '@/lib/gsap'
 import { scrollToSection } from '@/lib/scroll-to'
 import { HERO, PRIMARY_CTA } from '@/lib/site'
 
@@ -87,7 +87,7 @@ export function Hero({ ready }: HeroProps) {
           },
         )
 
-        gsap.fromTo(
+        const cueTween = gsap.fromTo(
           cue,
           { yPercent: -100 },
           {
@@ -99,6 +99,27 @@ export function Hero({ ready }: HeroProps) {
             repeatDelay: 0.2,
           },
         )
+
+        let isInView = true
+        const syncCue = () => {
+          cueTween.paused(!isInView || document.hidden)
+        }
+        const visibility = ScrollTrigger.create({
+          trigger: section,
+          start: 'top bottom',
+          end: 'bottom top',
+          onToggle: (self) => {
+            isInView = self.isActive
+            syncCue()
+          },
+        })
+        document.addEventListener('visibilitychange', syncCue)
+
+        return () => {
+          visibility.kill()
+          document.removeEventListener('visibilitychange', syncCue)
+          cueTween.kill()
+        }
       })
 
       media.add('(prefers-reduced-motion: reduce)', () => {
@@ -130,7 +151,7 @@ export function Hero({ ready }: HeroProps) {
       id="home"
       data-theme="dark"
       aria-labelledby="hero-heading"
-      className="grain relative flex min-h-[calc(100svh-var(--nav-height))] flex-col overflow-hidden [&_[data-square]]:!border-steel/55"
+      className="grain relative flex min-h-[calc(100svh-var(--nav-height))] flex-col overflow-hidden [&_[data-square]]:!stroke-steel/55"
     >
       <HeroSquares />
 

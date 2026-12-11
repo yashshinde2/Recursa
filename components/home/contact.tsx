@@ -181,7 +181,7 @@ export function Contact() {
       id="contact"
       data-theme="dark"
       aria-labelledby="contact-heading"
-      className="grain relative overflow-hidden bg-ink text-bone"
+      className="cv-auto grain relative overflow-hidden bg-ink text-bone"
     >
       <div className="relative mx-auto grid w-full max-w-[1440px] gap-14 px-5 py-20 md:grid-cols-[0.85fr_1.15fr] md:gap-20 md:px-8 md:py-28">
         <div>

@@ -37,9 +37,9 @@ export function WhoWeAre() {
       media.add('(prefers-reduced-motion: no-preference)', () => {
         gsap.fromTo(
           words,
-          { color: 'var(--steel)' },
+          { opacity: 0.35 },
           {
-            color: 'var(--ink)',
+            opacity: 1,
             ease: 'none',
             stagger: 0.035,
             scrollTrigger: {

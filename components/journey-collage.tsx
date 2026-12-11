@@ -52,7 +52,7 @@ function Tape({ position = 'top-center' }: { position?: string }) {
   return (
     <span
       aria-hidden="true"
-      className={`pointer-events-none absolute z-20 h-4 w-14 bg-[#d7c995]/85 shadow-xs backdrop-blur-[0.5px] ${posClass}`}
+      className={`pointer-events-none absolute z-20 h-4 w-14 bg-[#d7c995]/90 shadow-xs ${posClass}`}
     />
   )
 }
@@ -113,13 +113,14 @@ export function JourneyCollage({ hackathon, frameIndex, onPhotoClick }: JourneyC
                   src={`/journey/sq/${photoId}.webp`}
                   alt={hackathon.shortName}
                   fill
-                  sizes="(min-width: 1280px) 24vw, (min-width: 1024px) 30vw, (min-width: 640px) 40vw, 85vw"
+                  sizes="(min-width: 1024px) 22vw, 45vw"
                   priority={isPriority}
+                  loading={isPriority ? undefined : 'lazy'}
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
 
                 {isLastAndMore && (
-                  <div className="absolute inset-0 flex items-center justify-center bg-ink/70 font-mono text-xs font-semibold text-bone backdrop-blur-[1px]">
+                  <div className="absolute inset-0 flex items-center justify-center bg-ink/75 font-mono text-xs font-semibold text-bone">
                     +{remainingCount} more photos
                   </div>
                 )}

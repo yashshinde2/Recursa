@@ -117,7 +117,7 @@ export function MagneticButton({
   )
 
   const buttonClassName = cn(
-    'inline-flex items-center justify-center rounded-sm font-medium whitespace-nowrap transition-colors duration-300 will-change-transform disabled:pointer-events-none disabled:opacity-50',
+    'inline-flex items-center justify-center rounded-sm font-medium whitespace-nowrap transition-colors duration-300 disabled:pointer-events-none disabled:opacity-50',
     variants[variant],
     sizes[size],
     className,

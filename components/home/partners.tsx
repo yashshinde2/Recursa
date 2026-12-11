@@ -127,7 +127,7 @@ export function Partners() {
       ref={sectionRef}
       data-theme="light"
       aria-labelledby="partners-heading"
-      className="relative overflow-hidden bg-gradient-to-b from-bone via-bone 45% to-ink text-ink"
+      className="cv-auto relative overflow-hidden bg-gradient-to-b from-bone via-bone 45% to-ink text-ink"
     >
       <div className="mx-auto w-full max-w-[1440px] px-5 pt-20 md:px-8 md:pt-28">
         <h2

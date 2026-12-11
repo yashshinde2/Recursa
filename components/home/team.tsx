@@ -133,6 +133,7 @@ export function Team() {
                   fill
                   sizes="(min-width: 1024px) 25vw, 50vw"
                   priority={index < 2}
+                  loading={index < 2 ? undefined : 'lazy'}
                   className={cn(
                     'object-cover',
                     OBJECT_POSITION,

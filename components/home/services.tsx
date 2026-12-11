@@ -882,7 +882,7 @@ export function Services() {
       id="services"
       data-theme="dark"
       aria-labelledby="services-heading"
-      className="grain relative"
+      className="cv-auto grain relative"
     >
       <div className="mx-auto w-full max-w-[1440px] px-5 pt-20 md:px-8 md:pt-28">
         <h2

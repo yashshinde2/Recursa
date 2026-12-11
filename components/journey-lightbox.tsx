@@ -125,7 +125,7 @@ export function JourneyLightbox({
         // Close if click backdrop
         if (e.target === dialogRef.current) onClose()
       }}
-      className="backdrop:bg-black/85 fixed inset-0 m-auto flex h-full max-h-none w-full max-w-none cursor-default flex-col items-center justify-between bg-transparent p-4 text-bone outline-none backdrop:backdrop-blur-sm sm:p-6 md:p-8"
+      className="backdrop:bg-black/85 fixed inset-0 m-auto flex h-full max-h-none w-full max-w-none cursor-default flex-col items-center justify-between bg-transparent p-4 text-bone outline-none sm:p-6 md:p-8"
     >
       {/* Top Header bar */}
       <div className="flex w-full max-w-5xl items-center justify-between px-2 pt-2">

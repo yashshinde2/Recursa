@@ -9,7 +9,7 @@ const linkClassName =
 
 export function Footer() {
   return (
-    <footer data-theme="dark" className="grain overflow-hidden">
+    <footer data-theme="dark" className="cv-auto grain overflow-hidden">
       <div className="mx-auto max-w-[1440px] px-5 md:px-8">
         <div className="grid gap-12 pt-16 pb-20 md:grid-cols-12 md:gap-8 md:pt-24 md:pb-28">
           <div className="md:col-span-5">
