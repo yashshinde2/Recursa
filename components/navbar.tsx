@@ -43,19 +43,19 @@ export function Navbar() {
       data-hidden={hidden}
       data-scrolled={scrolled}
       className={cn(
-        'sticky top-0 z-40 border-b border-transparent bg-background',
+        'sticky top-0 z-40 border-b border-transparent bg-background pt-[env(safe-area-inset-top)]',
         'transition-[translate,border-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]',
         'data-[scrolled=true]:border-border',
         // Stay on screen while a keyboard user is focused inside the bar.
         '[&[data-hidden=true]:not(:has(:focus-visible))]:-translate-y-full',
       )}
     >
-      <div className="mx-auto flex h-(--nav-height) max-w-[1440px] items-center justify-between gap-6 px-5 md:px-8">
+      <div className="mx-auto flex h-(--nav-height) max-w-[1440px] items-center justify-between gap-6 pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1.25rem,env(safe-area-inset-right))] md:pl-[max(2rem,env(safe-area-inset-left))] md:pr-[max(2rem,env(safe-area-inset-right))]">
         <Link
           href="/"
           onClick={handleLogoClick}
           aria-label={`${SITE.name} — home`}
-          className="flex shrink-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-signal"
+          className="inline-flex min-h-11 shrink-0 items-center focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-signal"
         >
           <Logo />
         </Link>
@@ -74,7 +74,7 @@ export function Navbar() {
                     onClick={(e) => handleNavClick(e, link.href)}
                     aria-current={isActive ? 'true' : undefined}
                     className={cn(
-                      'relative flex items-center gap-1.5 px-1.5 py-2 font-mono text-xs tracking-[0.14em] uppercase transition-colors duration-300',
+                      'relative flex min-h-11 items-center gap-1.5 px-1.5 py-2.5 font-mono text-xs tracking-[0.14em] uppercase transition-colors duration-300',
                       isActive ? 'text-signal' : 'text-foreground hover:text-signal',
                       'after:absolute after:inset-x-1.5 after:bottom-1 after:h-px after:origin-left after:transition-[scale,background-color] after:duration-300 after:ease-out',
                       isActive

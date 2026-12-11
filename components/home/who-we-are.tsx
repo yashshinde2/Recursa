@@ -92,7 +92,7 @@ export function WhoWeAre() {
       id="who-we-are"
       data-theme="light"
       aria-labelledby="who-we-are-heading"
-      className="relative bg-bone text-ink"
+      className="relative overflow-hidden bg-bone text-ink"
     >
       <div className="mx-auto w-full max-w-[1440px] px-5 pt-20 md:px-8 md:pt-28">
         <h2
@@ -105,7 +105,7 @@ export function WhoWeAre() {
 
       <div
         data-manifesto-pin
-        className="mx-auto flex min-h-[75svh] w-full max-w-[1440px] items-center px-5 py-20 md:min-h-svh md:px-8"
+        className="mx-auto flex min-h-[75svh] w-full max-w-[1440px] items-center overscroll-y-none px-5 py-20 md:min-h-svh md:px-8"
       >
         <p className="max-w-[1200px] font-serif text-[clamp(2.6rem,6.8vw,7.5rem)] leading-[0.98] tracking-tight">
           {MANIFESTO.map((sentence, sentenceIndex) => {

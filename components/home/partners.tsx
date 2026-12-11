@@ -192,7 +192,7 @@ export function Partners() {
                 aria-label="Previous testimonial"
                 disabled={activeIndex === 0}
                 onClick={() => goTo(activeIndexRef.current - 1)}
-                className="flex size-10 items-center justify-center border border-bone/25 font-mono text-lg transition-colors hover:border-bone disabled:opacity-30"
+                className="flex size-11 items-center justify-center border border-bone/25 font-mono text-lg transition-colors hover:border-bone disabled:opacity-30"
               >
                 ←
               </button>
@@ -201,7 +201,7 @@ export function Partners() {
                 aria-label="Next testimonial"
                 disabled={activeIndex === TESTIMONIALS.length - 1}
                 onClick={() => goTo(activeIndexRef.current + 1)}
-                className="flex size-10 items-center justify-center border border-bone/25 font-mono text-lg transition-colors hover:border-bone disabled:opacity-30"
+                className="flex size-11 items-center justify-center border border-bone/25 font-mono text-lg transition-colors hover:border-bone disabled:opacity-30"
               >
                 →
               </button>

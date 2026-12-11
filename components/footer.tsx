@@ -5,7 +5,7 @@ import { SocialLinks } from '@/components/social-icons'
 import { EMAILS, NAV_LINKS, PRIMARY_CTA, SITE } from '@/lib/site'
 
 const linkClassName =
-  'inline-block py-1 text-lg transition-colors duration-300 hover:text-signal focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-signal'
+  'inline-flex min-h-11 items-center py-1 text-lg transition-colors duration-300 hover:text-signal focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-signal'
 
 export function Footer() {
   return (
@@ -43,7 +43,7 @@ export function Footer() {
                   <li key={item.key}>
                     <a
                       href={`mailto:${item.address}`}
-                      className="inline-block py-1 font-mono text-xs tracking-[0.04em] text-foreground/85 transition-colors duration-300 hover:text-signal focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-signal"
+                      className="inline-flex min-h-11 items-center py-1 font-mono text-xs tracking-[0.04em] text-foreground/85 transition-colors duration-300 hover:text-signal focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-signal"
                     >
                       {item.address}
                     </a>
@@ -70,7 +70,7 @@ export function Footer() {
           </p>
         </div>
 
-        <div className="flex flex-col gap-3 border-t border-border py-6 font-mono text-xs tracking-[0.14em] text-muted-foreground uppercase sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 border-t border-border pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] font-mono text-xs tracking-[0.14em] text-muted-foreground uppercase sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {new Date().getFullYear()} {SITE.name}
           </p>

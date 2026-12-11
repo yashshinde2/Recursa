@@ -64,7 +64,7 @@ export function Team() {
       ref={containerRef}
       data-theme="light"
       aria-labelledby="team-heading"
-      className="relative bg-bone text-ink"
+      className="relative overflow-hidden bg-bone text-ink"
     >
       <div className="mx-auto w-full max-w-[1440px] px-5 pt-8 pb-20 md:px-8 md:pt-10 md:pb-28">
         <h2 id="team-heading" className="sr-only">
@@ -82,7 +82,8 @@ export function Team() {
               className="group flex flex-col"
             >
               <div
-                className="relative aspect-[4/5] w-full overflow-hidden rounded-[2px]"
+                tabIndex={0}
+                className="relative aspect-[4/5] w-full overflow-hidden rounded-[2px] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-signal"
                 style={{ backgroundColor: SAND_BG }}
               >
                 {/* Concentric nested-squares outline (ink stroke at ~8% opacity) */}
@@ -194,7 +195,7 @@ export function Team() {
                       href={member.links.portfolio}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 font-mono text-xs uppercase tracking-wider text-muted-foreground transition-colors duration-300 hover:text-signal focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-signal"
+                      className="inline-flex min-h-11 items-center gap-1 font-mono text-xs uppercase tracking-wider text-muted-foreground transition-colors duration-300 hover:text-signal focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-signal"
                     >
                       Portfolio <span aria-hidden="true">↗</span>
                     </a>

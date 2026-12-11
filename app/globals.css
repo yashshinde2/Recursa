@@ -187,6 +187,17 @@
     @apply bg-background font-sans text-foreground;
   }
 
+  main [id] {
+    scroll-margin-top: var(--nav-height);
+  }
+
+  button,
+  a,
+  [role='button'],
+  [role='tab'] {
+    touch-action: manipulation;
+  }
+
   @media (hover: hover) and (pointer: fine) {
     .has-custom-cursor,
     .has-custom-cursor *:not(dialog, dialog *, [role='dialog'], [role='dialog'] *) {
@@ -219,6 +230,10 @@
   h2,
   h3 {
     @apply font-serif font-normal tracking-tight text-balance;
+  }
+
+  p {
+    @apply text-pretty;
   }
 
   ::selection {

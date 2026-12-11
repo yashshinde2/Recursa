@@ -14,7 +14,7 @@ import { cn } from '@/lib/utils'
 const DESKTOP_QUERY = '(min-width: 64rem)'
 
 const toggleClassName =
-  'inline-flex h-10 items-center border border-border px-3.5 font-mono text-xs tracking-[0.14em] uppercase transition-colors duration-300 hover:border-foreground hover:bg-foreground hover:text-background focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-signal'
+  'inline-flex min-h-11 min-w-11 items-center justify-center border border-border px-3.5 font-mono text-xs tracking-[0.14em] uppercase transition-colors duration-300 hover:border-foreground hover:bg-foreground hover:text-background focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-signal'
 
 export function MobileMenu() {
   const [open, setOpen] = useState(false)
@@ -88,8 +88,8 @@ export function MobileMenu() {
         >
           <Dialog.Title className="sr-only">Menu</Dialog.Title>
 
-          <div className="flex h-full flex-col overflow-y-auto overscroll-contain">
-            <div className="flex h-(--nav-height) shrink-0 items-center justify-between border-b border-border px-5 md:px-8">
+          <div className="flex h-full flex-col overflow-y-auto overscroll-contain pt-[env(safe-area-inset-top)]">
+            <div className="flex h-(--nav-height) shrink-0 items-center justify-between border-b border-border pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1.25rem,env(safe-area-inset-right))] md:px-8">
               <Logo />
               <Dialog.Close className={toggleClassName}>Close</Dialog.Close>
             </div>
@@ -132,7 +132,7 @@ export function MobileMenu() {
               </ul>
             </nav>
 
-            <div className="flex shrink-0 flex-col gap-6 px-5 pt-10 pb-8 md:px-8">
+            <div className="flex shrink-0 flex-col gap-6 px-5 pt-10 pb-[max(2rem,env(safe-area-inset-bottom))] md:px-8">
               <a
                 href={PRIMARY_CTA.href}
                 onClick={handleLinkClick(PRIMARY_CTA.href)}

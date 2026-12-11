@@ -90,7 +90,7 @@ export function JourneySkip() {
       aria-hidden={!isVisible}
       className={cn(
         'fixed z-[70]',
-        'bottom-6 right-5 md:bottom-8 md:right-8',
+        'bottom-[max(1.5rem,env(safe-area-inset-bottom))] right-[max(1.25rem,env(safe-area-inset-right))] md:bottom-[max(2rem,env(safe-area-inset-bottom))] md:right-[max(2rem,env(safe-area-inset-right))]',
         'inline-flex min-h-[44px] items-center justify-center px-4 py-2.5',
         'rounded-[2px] border border-border/80 bg-background text-foreground shadow-sm',
         'font-mono text-xs uppercase tracking-[0.16em]',

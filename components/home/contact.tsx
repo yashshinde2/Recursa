@@ -200,13 +200,13 @@ export function Contact() {
               href="https://wa.me/919096104433?text=Hi%20Recursa%2C%20I%27d%20like%20to%20talk%20about%20a%20project."
               target="_blank"
               rel="noopener noreferrer"
-              className="border-b border-bone/30 pb-1 transition-colors hover:border-signal hover:text-signal"
+              className="inline-flex min-h-11 items-center border-b border-bone/30 pb-1 transition-colors hover:border-signal hover:text-signal"
             >
               Message us on WhatsApp ↗
             </a>
             <a
               href="mailto:contact@recursa.in?subject=Project%20enquiry"
-              className="border-b border-bone/30 pb-1 transition-colors hover:border-signal hover:text-signal"
+              className="inline-flex min-h-11 items-center border-b border-bone/30 pb-1 transition-colors hover:border-signal hover:text-signal"
             >
               contact@recursa.in ↗
             </a>
@@ -329,7 +329,7 @@ export function Contact() {
                 type="button"
                 onClick={() => moveTo(step - 1)}
                 disabled={step === 0 || submitting}
-                className="px-1 py-3 font-mono text-xs tracking-[0.12em] text-bone/60 uppercase transition-colors hover:text-bone disabled:invisible"
+                className="min-h-11 px-2 py-3 font-mono text-xs tracking-[0.12em] text-bone/60 uppercase transition-colors hover:text-bone disabled:invisible"
               >
                 ← Back
               </button>
@@ -383,7 +383,7 @@ export function Contact() {
                     type="button"
                     onClick={() => handleCopy(item.key, item.address)}
                     aria-label={`Copy ${item.address}`}
-                    className="inline-flex min-h-8 items-center rounded-[2px] border border-border px-2.5 font-mono text-[11px] tracking-[0.1em] text-muted-foreground uppercase transition-colors hover:border-signal hover:text-signal focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-signal"
+                    className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-[2px] border border-border px-3 font-mono text-[11px] tracking-[0.1em] text-muted-foreground uppercase transition-colors hover:border-signal hover:text-signal focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-signal"
                   >
                     <span aria-live="polite">{isCopied ? 'Copied' : 'Copy'}</span>
                   </button>

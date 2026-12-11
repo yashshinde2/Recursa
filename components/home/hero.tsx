@@ -161,7 +161,7 @@ export function Hero({ ready }: HeroProps) {
           id="hero-heading"
           data-hero-headline
           data-reveal="pending"
-          className="text-[clamp(2.2rem,min(9vw,15svh),8.5rem)] leading-[0.93] font-normal"
+          className="text-[clamp(2rem,min(8.8vw,15svh),8.5rem)] leading-[0.93] font-normal"
         >
           <span className="block overflow-hidden pb-[0.2em] -mb-[0.2em]">
             <span data-hero-line className="block whitespace-nowrap">
@@ -199,15 +199,20 @@ export function Hero({ ready }: HeroProps) {
           <div
             data-hero-item
             data-reveal="pending"
-            className="flex shrink-0 flex-wrap items-center gap-x-8 gap-y-4"
+            className="flex w-full shrink-0 flex-col items-stretch gap-x-8 gap-y-4 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center"
           >
-            <MagneticButton href={PRIMARY_CTA.href} size="lg">
+            <MagneticButton
+              href={PRIMARY_CTA.href}
+              size="lg"
+              wrapperClassName="w-full sm:w-auto"
+              className="w-full sm:w-auto"
+            >
               {PRIMARY_CTA.label}
             </MagneticButton>
             <a
               href={HERO.storyHref}
               onClick={handleStoryClick}
-              className="group relative inline-flex items-center gap-2 py-2 after:absolute after:inset-x-0 after:bottom-1 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-[scale] after:duration-500 after:ease-out hover:after:scale-x-100"
+              className="group relative inline-flex min-h-11 w-full items-center justify-center gap-2 py-2 sm:w-auto sm:justify-start after:absolute after:inset-x-0 after:bottom-1 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-[scale] after:duration-500 after:ease-out hover:after:scale-x-100"
             >
               {HERO.storyLabel}
               <span

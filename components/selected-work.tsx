@@ -557,7 +557,7 @@ export function SelectedWork() {
                   href={displayedProject.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-ink transition-colors hover:underline hover:decoration-signal hover:underline-offset-4 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-signal"
+                  className="inline-flex min-h-11 items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-ink transition-colors hover:underline hover:decoration-signal hover:underline-offset-4 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-signal"
                 >
                   Visit live site <span aria-hidden="true">↗</span>
                 </a>
@@ -580,7 +580,7 @@ export function SelectedWork() {
               type="button"
               onClick={togglePause}
               aria-label={isUserPaused ? 'Start auto-advance' : 'Pause auto-advance'}
-              className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-muted-foreground transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-signal"
+              className="inline-flex min-h-11 items-center gap-2 px-1 font-mono text-xs uppercase tracking-wider text-muted-foreground transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-signal"
             >
               <span aria-hidden="true" className="text-signal">
                 {isUserPaused ? '▶' : '❚❚'}
@@ -609,7 +609,7 @@ export function SelectedWork() {
                   tabIndex={isActive ? 0 : -1}
                   onClick={() => setActiveIndex(index)}
                   onKeyDown={(e) => handleKeyDown(e, index)}
-                  className="group flex flex-col text-left transition-opacity duration-300 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-signal"
+                  className="group flex min-h-11 flex-col py-1 text-left transition-opacity duration-300 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-signal"
                 >
                   <div className="flex items-baseline justify-between gap-2">
                     <span className="font-mono text-xs tabular-nums text-muted-foreground">

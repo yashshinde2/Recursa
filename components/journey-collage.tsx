@@ -63,7 +63,7 @@ export function JourneyCollage({ hackathon, frameIndex, onPhotoClick }: JourneyC
   const preset = LAYOUT_PRESETS[frameIndex % LAYOUT_PRESETS.length]
 
   return (
-    <div className="relative min-h-[360px] sm:min-h-[440px] md:min-h-[500px] w-full select-none">
+    <div className="relative min-h-[360px] w-full overflow-hidden select-none sm:min-h-[440px] md:min-h-[500px]">
       {/* Decorative Stamp if Winner / Organizer */}
       {hackathon.badge.tone === 'winner' && (
         <div

@@ -882,7 +882,7 @@ export function Services() {
       id="services"
       data-theme="dark"
       aria-labelledby="services-heading"
-      className="cv-auto grain relative"
+      className="cv-auto grain relative overflow-hidden"
     >
       <div className="mx-auto w-full max-w-[1440px] px-5 pt-20 md:px-8 md:pt-28">
         <h2
@@ -947,7 +947,7 @@ export function Services() {
               >
                 <Link
                   href={service.href}
-                  className="w-fit font-serif text-[clamp(2.5rem,5vw,5.5rem)] leading-[0.95] text-bone transition-colors hover:text-signal focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-signal"
+                  className="inline-flex min-h-11 w-fit items-center font-serif text-[clamp(2.5rem,5vw,5.5rem)] leading-[0.95] text-bone transition-colors hover:text-signal focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-signal"
                 >
                   {service.name}
                 </Link>
