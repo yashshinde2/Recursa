@@ -12,6 +12,8 @@ import { gsap, ScrollTrigger, useGSAP } from '@/lib/gsap'
 import { PRIMARY_CTA } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
+const JOURNEY_SHEET_HEX = '#184445' // teal (#0f3d3e) mixed with 4% bone (#f1ece2)
+
 const JourneyLightbox = dynamic(() =>
   import('@/components/journey-lightbox').then((m) => m.JourneyLightbox),
 )
@@ -100,12 +102,6 @@ export function OurJourney() {
             }
 
             cards.forEach((card, i) => {
-              const dist = Math.min(1, Math.abs(currentFloat - i))
-              const scale = 1 - dist * 0.08
-              const opacity = 1 - dist * 0.4
-              card.style.transform = `scale(${scale.toFixed(4)})`
-              card.style.opacity = opacity.toFixed(4)
-
               const parallax = card.querySelector<HTMLElement>('[data-card-parallax]')
               if (parallax) {
                 const shift = (currentFloat - i) * -18
@@ -131,36 +127,47 @@ export function OurJourney() {
             },
           })
 
-          // Stagger internal elements as each card enters focus
+          // Stagger internal elements only (never the card container's opacity/scale)
           const cardTweens: gsap.core.Tween[] = []
           cards.forEach((card) => {
             const staggers = card.querySelectorAll<HTMLElement>('[data-card-stagger]')
             if (!staggers.length) return
             cardTweens.push(
-              gsap.from(staggers, {
-                y: 16,
-                opacity: 0,
-                duration: 0.55,
-                stagger: 0.08,
-                ease: 'power3.out',
-                scrollTrigger: {
-                  trigger: card,
-                  containerAnimation: tween,
-                  start: 'left 80%',
-                  once: true,
+              gsap.fromTo(
+                staggers,
+                { y: 16, opacity: 0 },
+                {
+                  y: 0,
+                  opacity: 1,
+                  duration: 0.55,
+                  stagger: 0.08,
+                  ease: 'power3.out',
+                  immediateRender: false,
+                  clearProps: 'opacity,transform',
+                  scrollTrigger: {
+                    trigger: card,
+                    containerAnimation: tween,
+                    start: 'left 85%',
+                    once: true,
+                  },
                 },
-              }),
+              ),
             )
           })
 
           return () => {
             tween.kill()
             cardTweens.forEach((t) => t.kill())
+            gsap.set(cards, { clearProps: 'opacity,transform' })
+            cards.forEach((card) => {
+              const staggers = card.querySelectorAll<HTMLElement>('[data-card-stagger]')
+              if (staggers.length) gsap.set(staggers, { clearProps: 'opacity,transform' })
+            })
           }
         },
       )
 
-      // Small phones (<480px): sticky vertical card stack with scale + dim + counter
+      // Small phones (<480px): sticky vertical card stack (never animate card opacity/scale)
       media.add('(max-width: 479px) and (prefers-reduced-motion: no-preference)', () => {
         const cards = gsap.utils.toArray<HTMLElement>('[data-journey-v-card]', section)
         const bar = section.querySelector<HTMLElement>('[data-journey-v-bar]')
@@ -195,41 +202,28 @@ export function OurJourney() {
           })
           triggers.push(stActive)
 
-          // Scale down & dim previous card as next card slides over it
-          if (i < cards.length - 1) {
-            const nextCard = cards[i + 1]
-            cardTweens.push(
-              gsap.to(card, {
-                scale: 0.95,
-                opacity: 0.65,
-                ease: 'none',
-                scrollTrigger: {
-                  trigger: nextCard,
-                  start: 'top 85%',
-                  end: 'top 20%',
-                  scrub: true,
-                  invalidateOnRefresh: true,
-                },
-              }),
-            )
-          }
-
-          // Stagger internal card content on enter
+          // Stagger internal card content on enter (never the card container itself)
           const staggers = card.querySelectorAll<HTMLElement>('[data-card-stagger]')
           if (staggers.length) {
             cardTweens.push(
-              gsap.from(staggers, {
-                y: 14,
-                opacity: 0,
-                duration: 0.5,
-                stagger: 0.07,
-                ease: 'power3.out',
-                scrollTrigger: {
-                  trigger: card,
-                  start: 'top 85%',
-                  once: true,
+              gsap.fromTo(
+                staggers,
+                { y: 14, opacity: 0 },
+                {
+                  y: 0,
+                  opacity: 1,
+                  duration: 0.5,
+                  stagger: 0.07,
+                  ease: 'power3.out',
+                  immediateRender: false,
+                  clearProps: 'opacity,transform',
+                  scrollTrigger: {
+                    trigger: card,
+                    start: 'top 85%',
+                    once: true,
+                  },
                 },
-              }),
+              ),
             )
           }
 
@@ -258,6 +252,11 @@ export function OurJourney() {
         return () => {
           triggers.forEach((t) => t.kill())
           cardTweens.forEach((t) => t.kill())
+          gsap.set(cards, { clearProps: 'opacity,transform' })
+          cards.forEach((card) => {
+            const staggers = card.querySelectorAll<HTMLElement>('[data-card-stagger]')
+            if (staggers.length) gsap.set(staggers, { clearProps: 'opacity,transform' })
+          })
         }
       })
 
@@ -386,11 +385,16 @@ export function OurJourney() {
               <article
                 key={hackathon.slug}
                 data-journey-v-card
-                style={{
-                  top: `calc(var(--nav-height, 64px) + 3.5rem)`,
-                  zIndex: index + 1,
-                }}
-                className="sticky rounded-[2px] border border-bone/15 bg-[#0f2d30] p-5 shadow-[0_18px_50px_rgba(0,0,0,0.28)]"
+                style={
+                  {
+                    top: `calc(var(--nav-height, 64px) + 3.5rem)`,
+                    zIndex: index + 1,
+                    '--journey-sheet': JOURNEY_SHEET_HEX,
+                    backgroundColor: 'var(--journey-sheet)',
+                    isolation: 'isolate',
+                  } as React.CSSProperties
+                }
+                className="sticky rounded-[2px] border border-bone/15 p-5 shadow-[0_18px_50px_rgba(0,0,0,0.28)]"
                 aria-labelledby={`journey-v-${hackathon.slug}-title`}
               >
                 <div
@@ -488,7 +492,14 @@ export function OurJourney() {
               <article
                 key={hackathon.slug}
                 data-journey-h-card
-                className="flex w-[78vw] shrink-0 flex-col justify-between rounded-[2px] border border-bone/15 bg-[#0f2d30] p-6 shadow-[0_20px_60px_rgba(0,0,0,0.25)] transition-shadow sm:w-[70vw] md:w-[62vw]"
+                style={
+                  {
+                    '--journey-sheet': JOURNEY_SHEET_HEX,
+                    backgroundColor: 'var(--journey-sheet)',
+                    isolation: 'isolate',
+                  } as React.CSSProperties
+                }
+                className="flex w-[78vw] shrink-0 flex-col justify-between rounded-[2px] border border-bone/15 p-6 shadow-[0_20px_60px_rgba(0,0,0,0.25)] transition-shadow sm:w-[70vw] md:w-[62vw]"
                 aria-labelledby={`journey-h-${hackathon.slug}-title`}
               >
                 <div>
@@ -623,12 +634,17 @@ export function OurJourney() {
                   ref={(el) => {
                     framesRef.current[index] = el
                   }}
-                  style={{
-                    top: `calc(var(--nav-height, 64px) + ${index * 14}px)`,
-                    zIndex: index + 1,
-                  }}
+                  style={
+                    {
+                      top: `calc(var(--nav-height, 64px) + ${index * 14}px)`,
+                      zIndex: index + 1,
+                      '--journey-sheet': JOURNEY_SHEET_HEX,
+                      backgroundColor: 'var(--journey-sheet)',
+                      isolation: 'isolate',
+                    } as React.CSSProperties
+                  }
                   className={cn(
-                    'group relative rounded-[2px] border border-bone/15 bg-[#0f2d30] p-6 shadow-[0_24px_70px_rgba(0,0,0,0.2)] sm:p-8 md:p-10 lg:p-12',
+                    'group relative rounded-[2px] border border-bone/15 p-6 shadow-[0_24px_70px_rgba(0,0,0,0.2)] sm:p-8 md:p-10 lg:p-12',
                     'lg:sticky',
                   )}
                   aria-labelledby={`journey-${hackathon.slug}-title`}
