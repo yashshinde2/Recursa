@@ -402,11 +402,11 @@ export function Contact() {
           })}
         </div>
 
-        <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6">
           <span className="font-mono text-xs tracking-[0.14em] text-muted-foreground uppercase">
             Follow us
           </span>
-          <SocialLinks showHandles />
+          <SocialLinks />
         </div>
       </div>
     </section>

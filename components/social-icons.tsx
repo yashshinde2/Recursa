@@ -103,35 +103,23 @@ const SOCIAL_ICON_MAP: Record<SocialEntry['key'], (props: { className?: string }
   reddit: RedditIcon,
 }
 
-export function SocialLinks({
-  showHandles = false,
-  className,
-}: {
-  showHandles?: boolean
-  className?: string
-}) {
+export function SocialLinks({ className }: { className?: string }) {
   return (
-    <div className={cn('flex flex-wrap items-center gap-3', className)}>
+    <div className={cn('flex flex-nowrap items-center justify-start gap-3', className)}>
       {SOCIALS.map((social) => {
         const Icon = SOCIAL_ICON_MAP[social.key]
+        const label = `Recursa on ${social.label}`
         return (
           <a
             key={social.key}
             href={social.href}
             target="_blank"
             rel="noopener noreferrer me"
-            aria-label={`Recursa on ${social.label}`}
-            className={cn(
-              'group inline-flex min-h-11 items-center justify-center rounded-[2px] border border-border text-muted-foreground transition-colors duration-300 hover:border-signal hover:text-signal focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-signal',
-              showHandles ? 'min-w-11 gap-2.5 px-3 md:px-3.5' : 'size-11',
-            )}
+            aria-label={label}
+            title={label}
+            className="inline-flex size-12 shrink-0 items-center justify-center rounded-[2px] border border-border text-muted-foreground transition-colors duration-300 hover:border-signal hover:text-signal focus-visible:border-signal focus-visible:text-signal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
           >
-            <Icon />
-            {showHandles && (
-              <span className="hidden font-mono text-xs tracking-[0.06em] text-foreground/80 transition-colors duration-300 group-hover:text-signal md:inline">
-                {social.handle}
-              </span>
-            )}
+            <Icon className="size-[22px]" />
           </a>
         )
       })}
