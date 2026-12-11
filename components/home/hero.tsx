@@ -34,10 +34,10 @@ export function Hero({ ready }: HeroProps) {
         const select = gsap.utils.selector(section)
         const headline = select('[data-hero-headline]')[0] as HTMLElement
         const lines = select('[data-hero-line]') as HTMLElement[]
-        const underline = select('[data-hero-underline]')[0] as HTMLElement
         const squares = select('[data-hero-squares]')[0] as HTMLElement
         const items = select('[data-hero-item]') as HTMLElement[]
         const cue = select('[data-hero-cue]')[0]
+        const storyArrow = select('[data-hero-story-arrow]')[0]
 
         headline.dataset.reveal = 'ready'
         for (const element of [squares, ...items]) {
@@ -46,63 +46,70 @@ export function Hero({ ready }: HeroProps) {
 
         gsap.fromTo(
           lines,
-          { yPercent: 115 },
+          { y: 24, autoAlpha: 0 },
           {
-            yPercent: 0,
-            duration: 1.3,
-            stagger: 0.12,
+            y: 0,
+            autoAlpha: 1,
+            duration: 0.6,
+            stagger: 0.08,
             ease: 'power3.out',
           },
         )
 
-        if (underline) {
-          gsap.fromTo(
-            underline,
-            { scaleX: 0 },
-            {
-              scaleX: 1,
-              duration: 0.9,
-              delay: 0.75,
-              ease: 'power3.out',
-            },
-          )
-        }
-
         gsap.fromTo(
           squares,
-          { autoAlpha: 0, scale: 1.18 },
-          { autoAlpha: 1, scale: 1, duration: 2.4, ease: 'power3.out' },
+          { autoAlpha: 0, scale: 1.12 },
+          { autoAlpha: 1, scale: 1, duration: 1.8, ease: 'power3.out' },
         )
 
         gsap.fromTo(
           items,
-          { autoAlpha: 0, y: 24 },
+          { autoAlpha: 0, y: 20 },
           {
             autoAlpha: 1,
             y: 0,
-            duration: 1.1,
-            delay: 0.45,
-            stagger: 0.1,
+            duration: 0.6,
+            delay: 0.25,
+            stagger: 0.08,
             ease: 'power3.out',
           },
         )
 
-        const cueTween = gsap.fromTo(
-          cue,
-          { yPercent: -100 },
-          {
-            yPercent: 100,
-            duration: 2.2,
-            delay: 1.2,
-            ease: 'power3.out',
-            repeat: -1,
-            repeatDelay: 0.2,
-          },
-        )
+        const loopTweens: gsap.core.Tween[] = []
+
+        if (cue) {
+          loopTweens.push(
+            gsap.fromTo(
+              cue,
+              { yPercent: -100 },
+              {
+                yPercent: 100,
+                duration: 2.2,
+                delay: 0.8,
+                ease: 'power3.out',
+                repeat: -1,
+                repeatDelay: 0.2,
+              },
+            ),
+          )
+        }
+
+        if (storyArrow) {
+          loopTweens.push(
+            gsap.to(storyArrow, {
+              y: 4,
+              duration: 1.4,
+              ease: 'sine.inOut',
+              yoyo: true,
+              repeat: -1,
+            }),
+          )
+        }
 
         let isInView = true
-        const syncCue = () => {
-          cueTween.paused(!isInView || document.hidden)
+        const syncLoops = () => {
+          const paused = !isInView || document.hidden
+          loopTweens.forEach((t) => t.paused(paused))
         }
         const visibility = ScrollTrigger.create({
           trigger: section,
@@ -110,15 +117,15 @@ export function Hero({ ready }: HeroProps) {
           end: 'bottom top',
           onToggle: (self) => {
             isInView = self.isActive
-            syncCue()
+            syncLoops()
           },
         })
-        document.addEventListener('visibilitychange', syncCue)
+        document.addEventListener('visibilitychange', syncLoops)
 
         return () => {
           visibility.kill()
-          document.removeEventListener('visibilitychange', syncCue)
-          cueTween.kill()
+          document.removeEventListener('visibilitychange', syncLoops)
+          loopTweens.forEach((t) => t.kill())
         }
       })
 
@@ -126,7 +133,6 @@ export function Hero({ ready }: HeroProps) {
         const select = gsap.utils.selector(section)
         const headline = select('[data-hero-headline]')[0] as HTMLElement
         const lines = select('[data-hero-line]') as HTMLElement[]
-        const underline = select('[data-hero-underline]')[0] as HTMLElement
         const squares = select('[data-hero-squares]')[0] as HTMLElement
         const items = select('[data-hero-item]') as HTMLElement[]
 
@@ -134,8 +140,7 @@ export function Hero({ ready }: HeroProps) {
         for (const element of [squares, ...items]) {
           if (element) element.dataset.reveal = 'ready'
         }
-        gsap.set(lines, { yPercent: 0 })
-        if (underline) gsap.set(underline, { scaleX: 1 })
+        gsap.set(lines, { y: 0, autoAlpha: 1 })
         if (squares) gsap.set(squares, { autoAlpha: 1, scale: 1 })
         gsap.set(items, { autoAlpha: 1, y: 0 })
       })
@@ -155,74 +160,57 @@ export function Hero({ ready }: HeroProps) {
     >
       <HeroSquares />
 
-      <div className="relative mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-center px-5 py-16 md:px-8">
-
+      <div className="relative mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-center px-5 py-12 md:px-8 md:py-16">
         <h1
           id="hero-heading"
           data-hero-headline
           data-reveal="pending"
-          className="text-[clamp(2rem,min(8.8vw,15svh),8.5rem)] leading-[0.93] font-normal"
+          className="text-[clamp(2rem,min(8.8vw,15svh),8.5rem)] leading-[0.95] font-normal lg:max-w-[60%]"
         >
-          <span className="block overflow-hidden pb-[0.2em] -mb-[0.2em]">
+          <span className="block overflow-hidden px-[0.18em] -mx-[0.18em] pt-[0.1em] -mt-[0.1em] pb-[0.25em] -mb-[0.25em]">
             <span data-hero-line className="block whitespace-nowrap">
               Big problems are
             </span>
           </span>
-          <span className="block overflow-hidden pb-[0.2em] -mb-[0.2em]">
+          <span className="block overflow-hidden px-[0.18em] -mx-[0.18em] pt-[0.1em] -mt-[0.1em] pb-[0.25em] -mb-[0.25em]">
             <span data-hero-line className="block whitespace-nowrap">
               just small ones,
             </span>
           </span>
-          <span className="block overflow-hidden pb-[0.2em] -mb-[0.2em]">
+          <span className="block overflow-hidden px-[0.18em] -mx-[0.18em] pt-[0.1em] -mt-[0.1em] pb-[0.25em] -mb-[0.25em]">
             <span data-hero-line className="block whitespace-nowrap">
-              <span className="relative inline-block font-serif italic">
-                called again.
-                <span
-                  data-hero-underline
-                  className="absolute left-0 bottom-[-0.12em] h-[2px] w-full origin-left bg-signal"
-                />
-              </span>
+              <span className="font-serif italic">called again.</span>
             </span>
           </span>
         </h1>
 
-        <div className="mt-10 flex flex-col gap-8 md:mt-14 md:flex-row md:items-end md:justify-between md:gap-12">
-          <p
-            data-hero-item
-            data-reveal="pending"
-            className="max-w-[40rem] font-sans text-base leading-relaxed text-muted-foreground text-pretty md:text-lg"
+        <div
+          data-hero-item
+          data-reveal="pending"
+          className="mt-10 flex w-full flex-col items-stretch gap-x-8 gap-y-4 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center"
+        >
+          <MagneticButton
+            href={PRIMARY_CTA.href}
+            size="lg"
+            wrapperClassName="w-full sm:w-auto"
+            className="w-full sm:w-auto"
           >
-            <span className="text-foreground">Recursa Technologies</span>{' '}
-            {HERO.description.slice('Recursa Technologies'.length).trimStart()}
-          </p>
-
-          <div
-            data-hero-item
-            data-reveal="pending"
-            className="flex w-full shrink-0 flex-col items-stretch gap-x-8 gap-y-4 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center"
+            {PRIMARY_CTA.label}
+          </MagneticButton>
+          <a
+            href={HERO.storyHref}
+            onClick={handleStoryClick}
+            className="group relative inline-flex min-h-11 w-full items-center justify-center gap-2 py-2 sm:w-auto sm:justify-start after:absolute after:inset-x-0 after:bottom-1 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-[scale] after:duration-500 after:ease-out hover:after:scale-x-100"
           >
-            <MagneticButton
-              href={PRIMARY_CTA.href}
-              size="lg"
-              wrapperClassName="w-full sm:w-auto"
-              className="w-full sm:w-auto"
+            {HERO.storyLabel}
+            <span
+              data-hero-story-arrow
+              aria-hidden="true"
+              className="inline-block"
             >
-              {PRIMARY_CTA.label}
-            </MagneticButton>
-            <a
-              href={HERO.storyHref}
-              onClick={handleStoryClick}
-              className="group relative inline-flex min-h-11 w-full items-center justify-center gap-2 py-2 sm:w-auto sm:justify-start after:absolute after:inset-x-0 after:bottom-1 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-[scale] after:duration-500 after:ease-out hover:after:scale-x-100"
-            >
-              {HERO.storyLabel}
-              <span
-                aria-hidden="true"
-                className="transition-[translate] duration-500 ease-out group-hover:translate-y-1"
-              >
-                ↓
-              </span>
-            </a>
-          </div>
+              ↓
+            </span>
+          </a>
         </div>
       </div>
 

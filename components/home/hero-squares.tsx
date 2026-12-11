@@ -35,6 +35,7 @@ export function HeroSquares() {
     const select = gsap.utils.selector(root)
     const breathe = select('[data-hero-breathe]')[0] as HTMLElement
     const layers = select('[data-square-layer]') as HTMLElement[]
+    const dot = select('[data-hero-dot]')[0] as HTMLElement | undefined
     const media = gsap.matchMedia()
 
     const attachPauseControls = (timeline: gsap.core.Timeline) => {
@@ -66,11 +67,11 @@ export function HeroSquares() {
     media.add(DESKTOP_QUERY, () => {
       const loop = gsap.timeline()
 
-      // Different slow speeds and directions per layer for depth
+      // ~60s per turn on outer layer with staggered speeds/directions for depth
       const rotations = [
-        { angle: 360, duration: 190 },
-        { angle: -360, duration: 150 },
-        { angle: 360, duration: 115 },
+        { angle: 360, duration: 60 },
+        { angle: -360, duration: 84 },
+        { angle: 360, duration: 108 },
       ]
 
       layers.forEach((layer, index) => {
@@ -86,6 +87,15 @@ export function HeroSquares() {
         loop.to(
           breathe,
           { scale: 1.05, duration: 6, ease: 'sine.inOut', yoyo: true, repeat: -1 },
+          0,
+        )
+      }
+
+      if (dot) {
+        loop.fromTo(
+          dot,
+          { scale: 0.85, opacity: 0.55 },
+          { scale: 1.3, opacity: 1, duration: 2.4, ease: 'sine.inOut', yoyo: true, repeat: -1 },
           0,
         )
       }
@@ -116,23 +126,21 @@ export function HeroSquares() {
       }
     })
 
+    // Touch devices & <768px: tie spiral rotation to scroll (no continuous loop, no parallax)
     media.add(MOBILE_OR_TOUCH_QUERY, () => {
-      const loop = gsap.timeline()
+      if (!layers[0]) return
+      const scrollTween = gsap.to(layers[0], {
+        rotation: 45,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: root,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true,
+        },
+      })
 
-      // Rotate only the outer layer slowly; middle and inner layers stay static
-      if (layers[0]) {
-        loop.to(layers[0], { rotation: 360, duration: 200, ease: 'none', repeat: -1 }, 0)
-      }
-
-      if (breathe) {
-        loop.to(
-          breathe,
-          { scale: 1.05, duration: 6, ease: 'sine.inOut', yoyo: true, repeat: -1 },
-          0,
-        )
-      }
-
-      return attachPauseControls(loop)
+      return () => scrollTween.kill()
     })
 
     return () => media.revert()
@@ -178,6 +186,10 @@ export function HeroSquares() {
               </svg>
             </div>
           ))}
+          <span
+            data-hero-dot
+            className="absolute top-1/2 left-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-signal"
+          />
         </div>
       </div>
     </div>
