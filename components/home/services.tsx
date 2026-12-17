@@ -558,13 +558,13 @@ export function Services() {
 
       tl.fromTo(
         [card1, card2],
-        { x: 16, autoAlpha: 0.3 },
+        { x: 10, autoAlpha: 0.65 },
         { x: 0, autoAlpha: 1, duration: 0.65, stagger: 0.12 },
         0,
       )
         .fromTo(
           bars,
-          { scaleY: 0.1, transformOrigin: 'bottom' },
+          { scaleY: 0.25, transformOrigin: 'bottom' },
           { scaleY: 1, duration: 0.75, stagger: 0.1 },
           0.2,
         )
@@ -597,7 +597,7 @@ export function Services() {
         { scaleX: 1, duration: 0.4, stagger: 0.08 },
         0,
       )
-        .fromTo(page, { autoAlpha: 0.3, scale: 0.96 }, { autoAlpha: 1, scale: 1, duration: 0.6 }, 0.3)
+        .fromTo(page, { autoAlpha: 0.65, scale: 0.96 }, { autoAlpha: 1, scale: 1, duration: 0.6 }, 0.3)
         .fromTo(hero, { scaleY: 0, transformOrigin: 'top' }, { scaleY: 1, duration: 0.5 }, 0.6)
         .fromTo(
           pageLines,
@@ -730,18 +730,21 @@ export function Services() {
     (index: number) => {
       if (prefersReducedMotion) return
 
-      // Stop any other active row
+      // Stop any other active row and settle it to its complete resting frame
       if (activeIndexRef.current !== null && activeIndexRef.current !== index) {
         const otherIndex = activeIndexRef.current
         const otherTl = timelinesRef.current[otherIndex]
         if (otherTl) {
           otherTl.pause()
+          const restTime = otherTl.duration()
           gsap.to(otherTl, {
-            time: 0,
-            duration: 0.3,
+            time: restTime,
+            duration: 0.35,
             ease: 'power2.out',
             overwrite: 'auto',
-            onComplete: () => otherTl.seek(0).pause(),
+            onComplete: () => {
+              otherTl.pause(restTime, false)
+            },
           })
         }
       }
@@ -749,7 +752,7 @@ export function Services() {
       activeIndexRef.current = index
       setActiveRow(index)
 
-      // Kill any running reverse tween for this row
+      // Kill any running settle tween for this row
       if (reverseTweensRef.current[index]) {
         reverseTweensRef.current[index]?.kill()
         reverseTweensRef.current[index] = null
@@ -763,13 +766,13 @@ export function Services() {
       }
 
       if (tl) {
-        tl.restart()
+        tl.repeat(-1).restart()
       }
     },
     [buildTimeline, prefersReducedMotion],
   )
 
-  // Stop row animation: smoothly reverse over 0.4s to resting frame
+  // Stop row animation: smoothly settle to its complete resting frame
   const stopRowAnimation = useCallback((index: number) => {
     if (activeIndexRef.current === index) {
       activeIndexRef.current = null
@@ -780,21 +783,21 @@ export function Services() {
     if (!tl) return
 
     tl.pause()
+    const restTime = tl.duration()
 
-    // Smoothly reverse back to time: 0 over 0.4s
     reverseTweensRef.current[index] = gsap.to(tl, {
-      time: 0,
+      time: restTime,
       duration: 0.4,
       ease: 'power2.out',
       overwrite: 'auto',
       onComplete: () => {
-        tl.seek(0).pause()
+        tl.pause(restTime, false)
         reverseTweensRef.current[index] = null
       },
     })
   }, [])
 
-  // Touch device: Play once
+  // Touch device: Play once and settle cleanly at the resting frame
   const playRowOnce = useCallback(
     (index: number) => {
       if (prefersReducedMotion) return
@@ -807,13 +810,16 @@ export function Services() {
 
       if (tl) {
         setActiveRow(index)
+        tl.eventCallback('onComplete', () => {
+          setActiveRow((current) => (current === index ? null : current))
+        })
         tl.repeat(0).restart()
       }
     },
     [buildTimeline, prefersReducedMotion],
   )
 
-  // Pause everything when section is off-screen
+  // Pause everything when section is off-screen and settle to resting frame
   useEffect(() => {
     const section = sectionRef.current
     if (!section) return
@@ -823,7 +829,7 @@ export function Services() {
         if (!entry.isIntersecting) {
           timelinesRef.current.forEach((tl) => {
             if (tl && !tl.paused()) {
-              tl.pause()
+              tl.pause(tl.duration(), false)
             }
           })
           setActiveRow(null)
