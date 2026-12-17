@@ -12,13 +12,7 @@ const STEPS = [
     field: 'need',
   },
   {
-    label: '02 / BUDGET',
-    question: 'What investment feels right?',
-    options: ['Under $5k', '$5k–$15k', '$15k–$50k', '$50k+'],
-    field: 'budget',
-  },
-  {
-    label: '03 / TIMELINE',
+    label: '02 / TIMELINE',
     question: 'When would you like to begin?',
     options: ['As soon as possible', 'In 1–3 months', 'In 3–6 months', 'Just exploring'],
     field: 'timeline',
@@ -27,7 +21,6 @@ const STEPS = [
 
 type ContactDetails = {
   need: string
-  budget: string
   timeline: string
   name: string
   email: string
@@ -36,7 +29,6 @@ type ContactDetails = {
 
 const INITIAL_DETAILS: ContactDetails = {
   need: '',
-  budget: '',
   timeline: '',
   name: '',
   email: '',
@@ -72,11 +64,11 @@ export function Contact() {
 
   const moveTo = (nextStep: number) => {
     setError('')
-    setStep(Math.max(0, Math.min(3, nextStep)))
+    setStep(Math.max(0, Math.min(2, nextStep)))
   }
 
   const validateStep = () => {
-    if (step < 3) {
+    if (step < 2) {
       const field = STEPS[step].field
       if (!details[field]) {
         setError('Choose an option to continue.')
@@ -117,7 +109,7 @@ export function Contact() {
       const mailtoUrl = `mailto:contact@recursa.in?subject=${encodeURIComponent(
         `Project Enquiry from ${details.name} (${details.need})`,
       )}&body=${encodeURIComponent(
-        `Name: ${details.name}\nEmail: ${details.email}\nNeed: ${details.need}\nBudget: ${details.budget}\nTimeline: ${details.timeline}\n\nMessage:\n${details.message}`,
+        `Name: ${details.name}\nEmail: ${details.email}\nNeed: ${details.need}\nTimeline: ${details.timeline}\n\nMessage:\n${details.message}`,
       )}`
       if (typeof window !== 'undefined') {
         window.location.href = mailtoUrl
@@ -169,10 +161,10 @@ export function Contact() {
         <div ref={formRef} className="min-w-0">
           <div className="mb-6 flex items-center justify-between border-b border-bone/20 pb-4">
             <span className="font-mono text-[10px] tracking-[0.14em] text-bone/60 uppercase">
-              {sent ? '04 / COMPLETE' : step < 3 ? STEPS[step].label : '04 / YOUR DETAILS'}
+              {sent ? '03 / COMPLETE' : step < 2 ? STEPS[step].label : '03 / YOUR DETAILS'}
             </span>
             <span className="font-mono text-xs tracking-[0.12em]">
-              {sent ? '4 / 4' : `${step + 1} / 4`}
+              {sent ? '3 / 3' : `${step + 1} / 3`}
             </span>
           </div>
 
@@ -191,7 +183,7 @@ export function Contact() {
                     href={`mailto:contact@recursa.in?subject=${encodeURIComponent(
                       `Project Enquiry from ${details.name} (${details.need})`,
                     )}&body=${encodeURIComponent(
-                      `Name: ${details.name}\nEmail: ${details.email}\nNeed: ${details.need}\nBudget: ${details.budget}\nTimeline: ${details.timeline}\n\nMessage:\n${details.message}`,
+                      `Name: ${details.name}\nEmail: ${details.email}\nNeed: ${details.need}\nTimeline: ${details.timeline}\n\nMessage:\n${details.message}`,
                     )}`}
                     className="text-signal underline underline-offset-4 hover:text-bone"
                   >
@@ -199,7 +191,7 @@ export function Contact() {
                   </a>.
                 </p>
               </div>
-            ) : step < 3 ? (
+            ) : step < 2 ? (
               <div>
                 <h3 className="mb-8 max-w-2xl font-serif text-3xl leading-tight md:text-5xl">
                   {STEPS[step].question}
@@ -286,7 +278,7 @@ export function Contact() {
               >
                 ← Back
               </button>
-              {step < 3 ? (
+              {step < 2 ? (
                 <button
                   type="button"
                   onClick={() => {

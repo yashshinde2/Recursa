@@ -2,7 +2,6 @@ import { NextResponse } from 'next/server'
 
 const CONTACT_TO_EMAIL = process.env.CONTACT_TO_EMAIL ?? 'contact@recursa.in'
 const NEEDS = new Set(['SaaS', 'Web', 'Mobile', 'IoT', 'AI & Automation', 'Not sure'])
-const BUDGETS = new Set(['Under $5k', '$5k–$15k', '$15k–$50k', '$50k+'])
 const TIMELINES = new Set([
   'As soon as possible',
   'In 1–3 months',
@@ -28,14 +27,13 @@ export async function POST(request: Request) {
 
   const body = payload as Record<string, unknown>
   const need = isString(body.need) ? body.need.trim() : ''
-  const budget = isString(body.budget) ? body.budget.trim() : ''
   const timeline = isString(body.timeline) ? body.timeline.trim() : ''
   const name = isString(body.name) ? body.name.trim() : ''
   const email = isString(body.email) ? body.email.trim() : ''
   const message = isString(body.message) ? body.message.trim() : ''
 
-  if (!NEEDS.has(need) || !BUDGETS.has(budget) || !TIMELINES.has(timeline)) {
-    return NextResponse.json({ error: 'Choose a valid option for need, budget, and timeline.' }, { status: 400 })
+  if (!NEEDS.has(need) || !TIMELINES.has(timeline)) {
+    return NextResponse.json({ error: 'Choose a valid option for need and timeline.' }, { status: 400 })
   }
   if (!name || name.length > 100) {
     return NextResponse.json({ error: 'Name is required and must be 100 characters or fewer.' }, { status: 400 })
