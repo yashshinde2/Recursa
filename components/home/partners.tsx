@@ -33,38 +33,50 @@ const TESTIMONIALS = [
 ]
 
 function PartnerMark({ index }: { index: number }) {
-  const common = 'h-8 w-8 shrink-0'
+  const common = 'size-6 shrink-0'
 
   return (
-    <div className="flex w-full max-w-[230px] sm:max-w-[260px] items-center gap-3 text-ink/50 grayscale transition duration-500 group-hover:text-signal group-hover:grayscale-0">
-      <svg aria-hidden="true" viewBox="0 0 40 40" className={common} fill="none">
-        {index % 4 === 0 && (
-          <>
-            <path d="M20 3 37 20 20 37 3 20Z" stroke="currentColor" strokeWidth="2" />
-            <path d="M20 11 29 20 20 29 11 20Z" fill="currentColor" />
-          </>
-        )}
-        {index % 4 === 1 && (
-          <>
-            <circle cx="20" cy="20" r="16" stroke="currentColor" strokeWidth="2" />
-            <path d="M20 4v32M4 20h32" stroke="currentColor" strokeWidth="2" />
-            <circle cx="20" cy="20" r="5" fill="currentColor" />
-          </>
-        )}
-        {index % 4 === 2 && (
-          <>
-            <path d="M6 31 16 9l8 14 5-9 5 17H6Z" fill="currentColor" />
-            <path d="M11 31h23" stroke="currentColor" strokeWidth="2" />
-          </>
-        )}
-        {index % 4 === 3 && (
-          <>
-            <rect x="5" y="5" width="30" height="30" rx="15" stroke="currentColor" strokeWidth="2" />
-            <path d="M13 25V15l7 6 7-6v10" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
-          </>
-        )}
-      </svg>
-      <span className="truncate font-mono text-[10px] tracking-[0.12em] uppercase">{PARTNERS[index]}</span>
+    <div className="flex h-full w-full flex-col justify-between gap-5 rounded-[2px] border border-ink/15 bg-bone/60 px-5 py-6 transition-colors duration-300 group-hover:border-signal/50 md:px-6 md:py-7">
+      <div className="flex items-center justify-between gap-3">
+        <span className="font-mono text-[11px] tracking-[0.14em] text-muted-foreground tabular-nums">
+          {String(index + 1).padStart(2, '0')}
+        </span>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 40 40"
+          className={`${common} text-ink/45 transition-colors duration-300 group-hover:text-signal`}
+          fill="none"
+        >
+          {index % 4 === 0 && (
+            <>
+              <path d="M20 3 37 20 20 37 3 20Z" stroke="currentColor" strokeWidth="2" />
+              <path d="M20 11 29 20 20 29 11 20Z" fill="currentColor" />
+            </>
+          )}
+          {index % 4 === 1 && (
+            <>
+              <circle cx="20" cy="20" r="16" stroke="currentColor" strokeWidth="2" />
+              <path d="M20 4v32M4 20h32" stroke="currentColor" strokeWidth="2" />
+              <circle cx="20" cy="20" r="5" fill="currentColor" />
+            </>
+          )}
+          {index % 4 === 2 && (
+            <>
+              <path d="M6 31 16 9l8 14 5-9 5 17H6Z" fill="currentColor" />
+              <path d="M11 31h23" stroke="currentColor" strokeWidth="2" />
+            </>
+          )}
+          {index % 4 === 3 && (
+            <>
+              <rect x="5" y="5" width="30" height="30" rx="15" stroke="currentColor" strokeWidth="2" />
+              <path d="M13 25V15l7 6 7-6v10" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+            </>
+          )}
+        </svg>
+      </div>
+      <span className="font-serif text-xl leading-snug tracking-tight text-ink transition-colors duration-300 group-hover:text-signal md:text-2xl">
+        {PARTNERS[index]}
+      </span>
     </div>
   )
 }
@@ -136,9 +148,9 @@ export function Partners() {
         >
           05 / PARTNERS
         </h2>
-        <div className="mt-12 grid grid-cols-2 gap-x-6 gap-y-10 border-y border-ink/15 py-8 md:grid-cols-4 md:gap-x-10 md:gap-y-12 md:py-12">
+        <div className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 md:gap-4 lg:grid-cols-4">
           {PARTNERS.map((partner, index) => (
-            <div key={partner} className="group flex min-h-12 items-center justify-center">
+            <div key={partner} className="group flex">
               <PartnerMark index={index} />
             </div>
           ))}

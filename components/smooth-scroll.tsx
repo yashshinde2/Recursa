@@ -2,6 +2,7 @@
 
 import Lenis from 'lenis'
 import 'lenis/dist/lenis.css'
+import { usePathname } from 'next/navigation'
 import {
   createContext,
   useContext,
@@ -34,6 +35,16 @@ export function scrollToTarget(lenis: Lenis | null, target: string | number) {
 
 export function SmoothScroll({ children }: { children: ReactNode }) {
   const [lenis, setLenis] = useState<Lenis | null>(null)
+  const pathname = usePathname()
+
+  // Ensure route changes without a hash (e.g. /team, /services/*) start at top (y = 0)
+  useEffect(() => {
+    if (typeof window === 'undefined' || window.location.hash) return
+    if (lenis) {
+      lenis.scrollTo(0, { immediate: true, force: true })
+    }
+    window.scrollTo(0, 0)
+  }, [pathname, lenis])
 
   useEffect(() => {
     let cancelled = false

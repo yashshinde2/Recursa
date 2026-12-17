@@ -44,7 +44,7 @@ export const SERVICES: ServicePage[] = [
       { title: 'Improve with intent', description: 'Measure real use, prioritize what matters, and evolve the platform.' },
     ],
     technologies: ['Next.js', 'React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Cloud infrastructure'],
-    relatedProjectSlugs: ['kd-export', 'northstar'],
+    relatedProjectSlugs: ['kd-export'],
     faqs: [
       { question: 'Can you help take an idea from concept to launch?', answer: 'Yes. We can work from early discovery and product definition through design, engineering, testing, and launch.' },
       { question: 'Can you join an existing product team?', answer: 'Yes. We can contribute as a focused delivery partner, strengthen a specific area, or work alongside your in-house team.' },
@@ -71,7 +71,7 @@ export const SERVICES: ServicePage[] = [
       { title: 'Launch and learn', description: 'Test across devices, ship with confidence, and refine from feedback.' },
     ],
     technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Content platforms', 'Web performance'],
-    relatedProjectSlugs: ['house-of-666', 'forma'],
+    relatedProjectSlugs: ['house-of-666'],
     faqs: [
       { question: 'Do you build both marketing sites and web applications?', answer: 'Yes. We work on brand and content-led websites as well as interactive web products and customer portals.' },
       { question: 'Will the site work on mobile and assistive technology?', answer: 'Responsive behavior and accessibility are part of the design and implementation process from the start.' },
@@ -98,7 +98,7 @@ export const SERVICES: ServicePage[] = [
       { title: 'Release and evolve', description: 'Prepare for launch, learn from use, and improve with each iteration.' },
     ],
     technologies: ['React Native', 'TypeScript', 'iOS', 'Android', 'API integration', 'App analytics'],
-    relatedProjectSlugs: ['stickerdump', 'stride'],
+    relatedProjectSlugs: ['stickerdump'],
     faqs: [
       { question: 'Do you build for both iOS and Android?', answer: 'Yes. We can recommend a native or cross-platform approach based on the product, audience, and constraints.' },
       { question: 'Can the app connect to our existing services?', answer: 'We can integrate with existing APIs and systems, and help define new service interfaces where needed.' },
@@ -125,7 +125,7 @@ export const SERVICES: ServicePage[] = [
       { title: 'Deploy and observe', description: 'Test in context, monitor performance, and improve from real-world signals.' },
     ],
     technologies: ['IoT protocols', 'Device gateways', 'Cloud services', 'TypeScript', 'Telemetry', 'Data visualization'],
-    relatedProjectSlugs: ['e-tongue', 'fieldnote'],
+    relatedProjectSlugs: ['e-tongue'],
     faqs: [
       { question: 'Can you work with devices we already have?', answer: 'Often, yes. We begin by understanding device capabilities, protocols, connectivity, and constraints.' },
       { question: 'Can you build the dashboard as well as the data pipeline?', answer: 'Yes. We can work across device connectivity, backend services, data handling, and user-facing tools.' },

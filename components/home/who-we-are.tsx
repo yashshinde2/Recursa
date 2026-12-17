@@ -226,28 +226,45 @@ export function WhoWeAre() {
         return () => split.revert()
       })
 
-      // Stats counters (runs once on enter on all screens when motion is welcome)
+      // Stats counters (runs once on enter from either scroll direction)
       media.add('(prefers-reduced-motion: no-preference)', () => {
         const triggers: ScrollTrigger[] = []
         for (const counter of counters) {
           const count = { value: 0 }
           const target = Number(counter.dataset.statCounter)
+          let hasCounted = false
+
+          const runCount = () => {
+            if (hasCounted) return
+            hasCounted = true
+            gsap.to(count, {
+              value: target,
+              duration: 1.4,
+              ease: 'power3.out',
+              onUpdate: () => {
+                counter.textContent = String(Math.round(count.value))
+              },
+              onComplete: () => {
+                counter.textContent = String(target)
+              },
+            })
+          }
 
           const st = ScrollTrigger.create({
             trigger: counter,
-            start: 'top 85%',
-            once: true,
-            onEnter: () => {
-              gsap.to(count, {
-                value: target,
-                duration: 1.4,
-                ease: 'power3.out',
-                onUpdate: () => {
-                  counter.textContent = String(Math.round(count.value))
-                },
-              })
+            start: 'top 90%',
+            end: 'bottom 10%',
+            onEnter: runCount,
+            onEnterBack: runCount,
+            onRefresh: (self) => {
+              if (self.progress > 0 || self.isActive) {
+                runCount()
+              }
             },
           })
+          if (st.progress > 0 || st.isActive) {
+            runCount()
+          }
           triggers.push(st)
         }
         return () => triggers.forEach((st) => st.kill())

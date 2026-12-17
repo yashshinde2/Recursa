@@ -11,7 +11,7 @@ import {
   XIcon,
 } from '@/components/social-icons'
 import { TEAM } from '@/data/team'
-import { gsap, useGSAP } from '@/lib/gsap'
+import { gsap, ScrollTrigger, useGSAP } from '@/lib/gsap'
 import { cn } from '@/lib/utils'
 
 // Tunable object-position constant for all 4 portraits
@@ -35,22 +35,35 @@ export function Team() {
         const cards = grid.querySelectorAll<HTMLElement>('[data-team-card]')
         if (!cards.length) return
 
-        gsap.fromTo(
-          cards,
-          { autoAlpha: 0, y: 32 },
-          {
+        gsap.set(cards, { autoAlpha: 0, y: 24 })
+        let revealed = false
+
+        const revealCards = () => {
+          if (revealed) return
+          revealed = true
+          gsap.to(cards, {
             autoAlpha: 1,
             y: 0,
-            duration: 0.8,
-            stagger: 0.1,
+            duration: 0.75,
+            stagger: 0.08,
             ease: 'power3.out',
-            scrollTrigger: {
-              trigger: grid,
-              start: 'top 85%',
-              once: true,
-            },
+            clearProps: 'opacity,transform',
+          })
+        }
+
+        const st = ScrollTrigger.create({
+          trigger: grid,
+          start: 'top 90%',
+          end: 'bottom 10%',
+          onEnter: revealCards,
+          onEnterBack: revealCards,
+          onRefresh: (self) => {
+            if (self.progress > 0 || self.isActive) revealCards()
           },
-        )
+        })
+        if (st.progress > 0 || st.isActive) revealCards()
+
+        return () => st.kill()
       })
 
       return () => media.revert()

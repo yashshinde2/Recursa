@@ -191,7 +191,11 @@ export default async function ServicePage({ params }: ServicePageProps) {
             <p className="font-mono text-xs tracking-[0.16em] text-bone/60 uppercase">
               04 / Related work
             </p>
-            <div className="mt-8 grid gap-5 md:grid-cols-2">
+            <div
+              className={`mt-8 grid gap-5 ${
+                relatedProjects.length === 1 ? 'max-w-3xl' : 'md:grid-cols-2'
+              }`}
+            >
               {relatedProjects.map((project) => (
                 <Link
                   key={project.slug}

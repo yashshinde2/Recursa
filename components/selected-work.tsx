@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { SectionLabel } from '@/components/section-label'
 import { PROJECTS } from '@/data/projects'
-import { gsap, useGSAP } from '@/lib/gsap'
+import { gsap, ScrollTrigger, useGSAP } from '@/lib/gsap'
 
 export function SelectedWork() {
   const [activeIndex, setActiveIndex] = useState(0)
@@ -92,21 +92,34 @@ export function SelectedWork() {
       const media = gsap.matchMedia()
 
       media.add('(prefers-reduced-motion: no-preference)', () => {
-        gsap.fromTo(
-          section,
-          { autoAlpha: 0, y: 32 },
-          {
+        gsap.set(section, { autoAlpha: 0, y: 32 })
+        let revealed = false
+
+        const revealSection = () => {
+          if (revealed) return
+          revealed = true
+          gsap.to(section, {
             autoAlpha: 1,
             y: 0,
             duration: 0.8,
             ease: 'power2.out',
-            scrollTrigger: {
-              trigger: section,
-              start: 'top 85%',
-              once: true,
-            },
+            clearProps: 'opacity,transform',
+          })
+        }
+
+        const st = ScrollTrigger.create({
+          trigger: section,
+          start: 'top 90%',
+          end: 'bottom 10%',
+          onEnter: revealSection,
+          onEnterBack: revealSection,
+          onRefresh: (self) => {
+            if (self.progress > 0 || self.isActive) revealSection()
           },
-        )
+        })
+        if (st.progress > 0 || st.isActive) revealSection()
+
+        return () => st.kill()
       })
 
       media.add('(prefers-reduced-motion: reduce)', () => {
@@ -609,10 +622,18 @@ export function SelectedWork() {
                   tabIndex={isActive ? 0 : -1}
                   onClick={() => setActiveIndex(index)}
                   onKeyDown={(e) => handleKeyDown(e, index)}
-                  className="group flex min-h-11 flex-col py-1 text-left transition-opacity duration-300 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-signal"
+                  className={`group flex min-h-11 flex-col rounded-[2px] border px-3 py-3 text-left transition-all duration-300 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-signal ${
+                    isActive
+                      ? '-translate-y-1 border-ink/20 bg-ink/[0.045] shadow-xs'
+                      : 'border-transparent opacity-60 hover:border-ink/10 hover:opacity-100'
+                  }`}
                 >
                   <div className="flex items-baseline justify-between gap-2">
-                    <span className="font-mono text-xs tabular-nums text-muted-foreground">
+                    <span
+                      className={`font-mono text-xs tabular-nums transition-colors ${
+                        isActive ? 'font-semibold text-signal' : 'text-muted-foreground'
+                      }`}
+                    >
                       0{index + 1}
                     </span>
                     <span className="truncate font-mono text-[10px] uppercase tracking-wider text-muted-foreground md:text-xs">
@@ -621,16 +642,16 @@ export function SelectedWork() {
                   </div>
 
                   <span
-                    className={`mt-1 font-serif text-lg leading-tight transition-colors duration-300 md:text-2xl ${
+                    className={`mt-1.5 font-serif text-lg leading-tight transition-colors duration-300 md:text-2xl ${
                       isActive
                         ? 'font-normal text-ink'
-                        : 'text-ink/50 group-hover:text-ink'
+                        : 'text-ink/70 group-hover:text-ink'
                     }`}
                   >
                     {project.name}
                   </span>
 
-                  <div className="relative mt-3 h-[1px] w-full overflow-hidden bg-ink/15">
+                  <div className="relative mt-3 h-[2px] w-full overflow-hidden bg-ink/15">
                     <div
                       ref={(el) => {
                         progressRefs.current[index] = el
