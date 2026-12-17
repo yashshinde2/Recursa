@@ -67,11 +67,11 @@ export function HeroSquares() {
     media.add(DESKTOP_QUERY, () => {
       const loop = gsap.timeline()
 
-      // ~60s per turn on outer layer with staggered speeds/directions for depth
+      // Slow, calm rotation speeds per layer for depth
       const rotations = [
-        { angle: 360, duration: 60 },
-        { angle: -360, duration: 84 },
-        { angle: 360, duration: 108 },
+        { angle: 360, duration: 140 },
+        { angle: -360, duration: 180 },
+        { angle: 360, duration: 220 },
       ]
 
       layers.forEach((layer, index) => {
@@ -126,21 +126,32 @@ export function HeroSquares() {
       }
     })
 
-    // Touch devices & <768px: tie spiral rotation to scroll (no continuous loop, no parallax)
+    // Touch devices & <768px: gentle slow rotation + breathing + dot pulse (no mouse parallax)
     media.add(MOBILE_OR_TOUCH_QUERY, () => {
-      if (!layers[0]) return
-      const scrollTween = gsap.to(layers[0], {
-        rotation: 45,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: root,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true,
-        },
-      })
+      const loop = gsap.timeline()
 
-      return () => scrollTween.kill()
+      if (layers[0]) {
+        loop.to(layers[0], { rotation: 360, duration: 160, ease: 'none', repeat: -1 }, 0)
+      }
+
+      if (breathe) {
+        loop.to(
+          breathe,
+          { scale: 1.04, duration: 7, ease: 'sine.inOut', yoyo: true, repeat: -1 },
+          0,
+        )
+      }
+
+      if (dot) {
+        loop.fromTo(
+          dot,
+          { scale: 0.85, opacity: 0.55 },
+          { scale: 1.3, opacity: 1, duration: 2.4, ease: 'sine.inOut', yoyo: true, repeat: -1 },
+          0,
+        )
+      }
+
+      return attachPauseControls(loop)
     })
 
     return () => media.revert()

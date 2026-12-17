@@ -33,47 +33,40 @@ const TESTIMONIALS = [
 ]
 
 function PartnerMark({ index }: { index: number }) {
-  const common = 'size-6 shrink-0'
-
   return (
-    <div className="flex h-full w-full flex-col justify-between gap-5 rounded-[2px] border border-ink/15 bg-bone/60 px-5 py-6 transition-colors duration-300 group-hover:border-signal/50 md:px-6 md:py-7">
-      <div className="flex items-center justify-between gap-3">
-        <span className="font-mono text-[11px] tracking-[0.14em] text-muted-foreground tabular-nums">
-          {String(index + 1).padStart(2, '0')}
-        </span>
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 40 40"
-          className={`${common} text-ink/45 transition-colors duration-300 group-hover:text-signal`}
-          fill="none"
-        >
-          {index % 4 === 0 && (
-            <>
-              <path d="M20 3 37 20 20 37 3 20Z" stroke="currentColor" strokeWidth="2" />
-              <path d="M20 11 29 20 20 29 11 20Z" fill="currentColor" />
-            </>
-          )}
-          {index % 4 === 1 && (
-            <>
-              <circle cx="20" cy="20" r="16" stroke="currentColor" strokeWidth="2" />
-              <path d="M20 4v32M4 20h32" stroke="currentColor" strokeWidth="2" />
-              <circle cx="20" cy="20" r="5" fill="currentColor" />
-            </>
-          )}
-          {index % 4 === 2 && (
-            <>
-              <path d="M6 31 16 9l8 14 5-9 5 17H6Z" fill="currentColor" />
-              <path d="M11 31h23" stroke="currentColor" strokeWidth="2" />
-            </>
-          )}
-          {index % 4 === 3 && (
-            <>
-              <rect x="5" y="5" width="30" height="30" rx="15" stroke="currentColor" strokeWidth="2" />
-              <path d="M13 25V15l7 6 7-6v10" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
-            </>
-          )}
-        </svg>
-      </div>
+    <div className="flex items-center gap-3 py-2 text-ink/55 transition-colors duration-300 group-hover:text-signal">
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 40 40"
+        className="size-6 shrink-0"
+        fill="none"
+      >
+        {index % 4 === 0 && (
+          <>
+            <path d="M20 3 37 20 20 37 3 20Z" stroke="currentColor" strokeWidth="2" />
+            <path d="M20 11 29 20 20 29 11 20Z" fill="currentColor" />
+          </>
+        )}
+        {index % 4 === 1 && (
+          <>
+            <circle cx="20" cy="20" r="16" stroke="currentColor" strokeWidth="2" />
+            <path d="M20 4v32M4 20h32" stroke="currentColor" strokeWidth="2" />
+            <circle cx="20" cy="20" r="5" fill="currentColor" />
+          </>
+        )}
+        {index % 4 === 2 && (
+          <>
+            <path d="M6 31 16 9l8 14 5-9 5 17H6Z" fill="currentColor" />
+            <path d="M11 31h23" stroke="currentColor" strokeWidth="2" />
+          </>
+        )}
+        {index % 4 === 3 && (
+          <>
+            <rect x="5" y="5" width="30" height="30" rx="15" stroke="currentColor" strokeWidth="2" />
+            <path d="M13 25V15l7 6 7-6v10" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+          </>
+        )}
+      </svg>
       <span className="font-serif text-xl leading-snug tracking-tight text-ink transition-colors duration-300 group-hover:text-signal md:text-2xl">
         {PARTNERS[index]}
       </span>
@@ -148,13 +141,13 @@ export function Partners() {
         >
           05 / PARTNERS
         </h2>
-        <div className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 md:gap-4 lg:grid-cols-4">
+        <ul className="mt-10 grid grid-cols-1 divide-y divide-ink/10 border-y border-ink/15 py-2 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-4 sm:divide-y-0 sm:py-6 lg:flex lg:flex-wrap lg:items-center lg:justify-between lg:gap-x-10 lg:gap-y-5 lg:py-8">
           {PARTNERS.map((partner, index) => (
-            <div key={partner} className="group flex">
+            <li key={partner} className="group py-1 sm:py-0">
               <PartnerMark index={index} />
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
 
       <div className="bg-gradient-to-b from-transparent via-ink/80 to-ink pt-28 pb-24 text-bone md:pt-40 md:pb-32">
