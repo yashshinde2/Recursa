@@ -79,7 +79,7 @@ export function Team() {
       aria-labelledby="team-heading"
       className="relative overflow-hidden bg-bone text-ink"
     >
-      <div className="mx-auto w-full max-w-[1440px] px-5 pt-8 pb-20 md:px-8 md:pt-10 md:pb-28">
+      <div className="mx-auto w-full max-w-[1440px] px-5 pt-6 pb-20 md:px-8 md:pt-8 md:pb-28">
         <h2 id="team-heading" className="sr-only">
           The Team
         </h2>

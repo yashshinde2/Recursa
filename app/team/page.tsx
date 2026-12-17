@@ -49,10 +49,10 @@ export default function TeamPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdScript(breadcrumbs) }}
       />
-      <div className="mx-auto w-full max-w-[1440px] px-5 pt-28 pb-4 md:px-8 md:pt-36">
+      <div className="mx-auto w-full max-w-[1440px] px-5 pt-6 pb-2 md:px-8 md:pt-10 md:pb-4">
         <Link
           href="/"
-          className="group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-muted-foreground transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-signal"
+          className="group inline-flex min-h-11 items-center gap-2 font-mono text-xs uppercase tracking-wider text-muted-foreground transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-signal"
         >
           <span
             aria-hidden="true"
@@ -62,10 +62,10 @@ export default function TeamPage() {
           </span>
           Back to home
         </Link>
-        <div className="mt-8 mb-4">
+        <div className="mt-4 mb-2">
           <SectionLabel>07 / The team</SectionLabel>
         </div>
-        <h1 className="mt-4 font-serif text-5xl leading-[0.92] tracking-tight md:text-7xl lg:text-8xl">
+        <h1 className="mt-3 font-serif text-5xl leading-[0.92] tracking-tight md:text-7xl lg:text-8xl">
           The people behind Recursa
         </h1>
       </div>
