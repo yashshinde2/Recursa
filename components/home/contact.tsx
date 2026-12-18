@@ -105,15 +105,6 @@ export function Contact() {
         return
       }
       setSent(true)
-
-      const mailtoUrl = `mailto:contact@recursa.in?subject=${encodeURIComponent(
-        `Project Enquiry from ${details.name} (${details.need})`,
-      )}&body=${encodeURIComponent(
-        `Name: ${details.name}\nEmail: ${details.email}\nNeed: ${details.need}\nTimeline: ${details.timeline}\n\nMessage:\n${details.message}`,
-      )}`
-      if (typeof window !== 'undefined') {
-        window.location.href = mailtoUrl
-      }
     } catch {
       setError('We could not reach the server. Please try again.')
     } finally {
@@ -172,23 +163,15 @@ export function Contact() {
             {sent ? (
               <div className="py-10">
                 <p className="font-mono text-xs tracking-[0.14em] text-signal uppercase">
-                  Note prepared
+                  Message sent
                 </p>
                 <h3 className="mt-5 font-serif text-5xl leading-[0.95] md:text-7xl">
                   Thanks for the idea.
                 </h3>
                 <p className="mt-6 max-w-lg text-sm leading-relaxed text-bone/65 md:text-base">
-                  Your project brief is ready. If your email client did not open automatically,{' '}
-                  <a
-                    href={`mailto:contact@recursa.in?subject=${encodeURIComponent(
-                      `Project Enquiry from ${details.name} (${details.need})`,
-                    )}&body=${encodeURIComponent(
-                      `Name: ${details.name}\nEmail: ${details.email}\nNeed: ${details.need}\nTimeline: ${details.timeline}\n\nMessage:\n${details.message}`,
-                    )}`}
-                    className="text-signal underline underline-offset-4 hover:text-bone"
-                  >
-                    click here to send directly to contact@recursa.in
-                  </a>.
+                  We&apos;ve received your note at{' '}
+                  <span className="text-bone">contact@recursa.in</span> and will get back to{' '}
+                  <span className="text-bone">{details.email}</span> soon.
                 </p>
               </div>
             ) : step < 2 ? (
